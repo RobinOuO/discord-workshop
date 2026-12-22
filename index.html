@@ -51,7 +51,6 @@
     border: none;
     border-radius: 0;
     overflow: hidden;
-    box-shadow: none;
   }
 
   /* Topbar */
@@ -61,9 +60,12 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
-    padding: 12px 22px;
+    padding: 12px 24px;
     background: #232428;
     border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
   }
 
   .brand {
@@ -121,14 +123,14 @@
   }
 
   /* Main View Containers */
-  .view { display: none; padding: 24px 26px; animation: fadeIn 0.22s ease; }
+  .view { display: none; padding: 26px 30px; animation: fadeIn 0.22s ease; }
   .view.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Hero / Home */
+  /* Hero */
   .hero {
     display: grid;
-    grid-template-columns: 1.18fr 0.82fr;
+    grid-template-columns: 1.2fr 0.8fr;
     gap: 24px;
     align-items: center;
     padding-bottom: 24px;
@@ -146,8 +148,8 @@
     border-radius: 6px;
     margin-bottom: 10px;
   }
-  .hero h1 { font-size: 1.9rem; line-height: 1.28; color: #fff; margin-bottom: 10px; }
-  .hero p { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; }
+  .hero h1 { font-size: 1.95rem; line-height: 1.28; color: #fff; margin-bottom: 10px; }
+  .hero p { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
 
   .btn {
     border: none;
@@ -231,6 +233,7 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
+    margin-bottom: 20px;
   }
   .case-card {
     background: var(--surface-alt);
@@ -355,6 +358,21 @@
     border-radius: 4px;
     margin-bottom: 4px;
   }
+
+  /* Table */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.88rem;
+  }
+  .ref-table th, .ref-table td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ref-table th { color: #fff; background: #232428; font-weight: 700; }
+  .ref-table td { color: var(--muted); }
 
   /* Visual Mockups */
   .dc-mockup {
@@ -581,7 +599,7 @@
   <section class="view active" id="view-home">
     <div class="hero">
       <div>
-        <span class="tag">60 分鐘實戰工作坊・4 大單元・含互動模擬</span>
+        <span class="tag">60 分鐘實戰工作坊・4 大單元・12 題評量</span>
         <h1>打造秩序井然的 Discord 伺服器與機器人</h1>
         <p>從頻道架構、社群新手引導、身分組權限階層，到機器人安全授權與 AutoMod 防炸群，每個單元都分成「引言、學習內容、學習活動、學習評量」四個步驟</p>
         <button class="btn btn-primary" onclick="goView('u0')">開始第一單元 →</button>
@@ -641,6 +659,15 @@
         <button class="btn btn-outline btn-sm" onclick="goView('u3')">進入單元四 →</button>
       </div>
     </div>
+
+    <div class="card">
+      <h4>課前準備清單</h4>
+      <div class="step-strip">
+        <div class="step-card"><span>準備 1</span>已驗證信箱的 Discord 帳號，建議同步開啟雙重驗證</div>
+        <div class="step-card"><span>準備 2</span>先建立一個空白的「測試伺服器」，避免直接改到正式群組</div>
+        <div class="step-card"><span>準備 3</span>使用電腦版或網頁版操作，權限與身分組設定介面最完整</div>
+      </div>
+    </div>
   </section>
 
   <!-- UNIT 1 -->
@@ -667,6 +694,7 @@
         <ul class="clean-list">
           <li>學會開啟社群模式，解鎖公告、論壇、新手入門與伺服器指南</li>
           <li>能依照使用情境將頻道分門別類，避免資訊互相干擾</li>
+          <li>分辨一般文字、公告、論壇、語音與舞台頻道的適用場景</li>
         </ul>
       </div>
       <div class="step-footer">
@@ -703,8 +731,19 @@
             <div class="dc-ch"><span>🔒 管理員專用</span><span class="dc-pill lock">隱藏</span></div>
           </div>
         </div>
+      </div>
+
+      <div class="card">
+        <h4>語音與舞台頻道的差別與命名建議</h4>
+        <table class="ref-table">
+          <tr><th>頻道類型</th><th>適合情境</th><th>操作重點</th></tr>
+          <tr><td>一般語音頻道</td><td>朋友開黑、小組討論、一起讀書</td><td>可自由開麥克風與分享螢幕</td></tr>
+          <tr><td>舞台頻道</td><td>講座、社團說明會、線上發表</td><td>觀眾預設靜音，需舉手並由主持人同意才可發言</td></tr>
+          <tr><td>命名小技巧</td><td>提升側邊欄閱讀效率</td><td>統一前綴符號，例如 <code>#📌-規則</code>、<code>#💬-聊天</code></td></tr>
+        </table>
         <div class="tip-box"><strong>常見誤區：</strong>頻道不是開越多越好，初期建議控制在 8～12 個核心頻道，避免討論被分散到冷清的空頻道</div>
       </div>
+
       <div class="step-footer">
         <button class="btn btn-outline" onclick="subTab('u0',0)">← 上一步</button>
         <button class="btn btn-primary" onclick="subTab('u0',2)">開始操作：學習活動 →</button>
@@ -739,7 +778,7 @@
 
     <div class="sub-panel" id="u0-p3">
       <div class="card">
-        <h4>單元一課後評量</h4>
+        <h4>單元一課後評量（共 3 題）</h4>
         <div class="quiz-item">
           <p class="quiz-q">Q1. 想使用「論壇頻道」與「新手入門」，必須先開啟什麼</p>
           <label class="quiz-opt"><input type="radio" name="q0_1" value="a"> 啟用社群模式</label>
@@ -752,7 +791,13 @@
           <label class="quiz-opt"><input type="radio" name="q0_2" value="b"> 刪除舊頻道</label>
           <label class="quiz-opt"><input type="radio" name="q0_2" value="c"> 語音變聲器</label>
         </div>
-        <button class="btn btn-primary" onclick="grade(0, ['a','a'])">提交單元一評量</button>
+        <div class="quiz-item">
+          <p class="quiz-q">Q3. 舉辦 80 人的線上社團說明會，想避免大家不小心開到麥克風干擾，最適合哪種頻道</p>
+          <label class="quiz-opt"><input type="radio" name="q0_3" value="a"> 公告頻道</label>
+          <label class="quiz-opt"><input type="radio" name="q0_3" value="b"> 舞台頻道</label>
+          <label class="quiz-opt"><input type="radio" name="q0_3" value="c"> 論壇頻道</label>
+        </div>
+        <button class="btn btn-primary" onclick="grade(0, ['a','a','b'])">提交單元一評量</button>
         <div class="feedback" id="quiz-0"></div>
       </div>
       <div class="step-footer">
@@ -786,6 +831,7 @@
         <ul class="clean-list">
           <li>理解「由上而下管理」的階層原則與頻道覆寫規則</li>
           <li>知道如何清理 <code>@everyone</code> 的危險權限</li>
+          <li>學會快速排查「看不到頻道」或「不能發言」的權限問題</li>
         </ul>
       </div>
       <div class="step-footer">
@@ -809,8 +855,19 @@
           <div class="role-item"><span><span class="role-dot" style="background:#5865F2;"></span>🤖 管理機器人</span><small style="color:var(--muted);">必須在一般成員之上</small></div>
           <div class="role-item"><span><span class="role-dot" style="background:#23A559;"></span>👤 一般成員</span><small style="color:var(--muted);">基礎發言權限</small></div>
         </div>
+      </div>
+
+      <div class="card">
+        <h4>權限異常快速診斷清單</h4>
+        <table class="ref-table">
+          <tr><th>遇到狀況</th><th>優先檢查位置</th><th>常見解法</th></tr>
+          <tr><td>成員說看不到頻道</td><td>頻道權限 → 檢視頻道</td><td>確認該身分組不是被設成 <code>✗</code></td></tr>
+          <tr><td>機器人無法改暱稱或發組</td><td>伺服器設定 → 身分組列表</td><td>把機器人身分組往上拖到目標之上</td></tr>
+          <tr><td>無法在公告頻道以外發言</td><td>成員狀態／身分組權限</td><td>檢查「發送訊息」是否關閉，或正處於禁言狀態</td></tr>
+        </table>
         <div class="tip-box"><strong>常見誤區：</strong>不要為了圖方便把所有幹部都勾選「管理員」，一旦其中一個人的帳號被盜，對方就能刪除整個伺服器</div>
       </div>
+
       <div class="step-footer">
         <button class="btn btn-outline" onclick="subTab('u1',0)">← 上一步</button>
         <button class="btn btn-primary" onclick="subTab('u1',2)">開始操作：學習活動 →</button>
@@ -839,7 +896,7 @@
 
     <div class="sub-panel" id="u1-p3">
       <div class="card">
-        <h4>單元二課後評量</h4>
+        <h4>單元二課後評量（共 3 題）</h4>
         <div class="quiz-item">
           <p class="quiz-q">Q1. 想把某個頻道設成「只有管理員看得到」，最正確的做法是</p>
           <label class="quiz-opt"><input type="radio" name="q1_1" value="a"> 在頻道權限關閉 @everyone「檢視頻道」，開啟管理員「檢視頻道」</label>
@@ -852,7 +909,13 @@
           <label class="quiz-opt"><input type="radio" name="q1_2" value="b"> 伺服器人數太少</label>
           <label class="quiz-opt"><input type="radio" name="q1_2" value="c"> 成員沒有頭貼</label>
         </div>
-        <button class="btn btn-primary" onclick="grade(1, ['a','a'])">提交單元二評量</button>
+        <div class="quiz-item">
+          <p class="quiz-q">Q3. 頻道覆寫權限中的「<code>/</code>」符號代表什麼意思</p>
+          <label class="quiz-opt"><input type="radio" name="q1_3" value="a"> 強制關閉</label>
+          <label class="quiz-opt"><input type="radio" name="q1_3" value="b"> 跟隨伺服器身分組原本的設定</label>
+          <label class="quiz-opt"><input type="radio" name="q1_3" value="c"> 強制開啟</label>
+        </div>
+        <button class="btn btn-primary" onclick="grade(1, ['a','a','b'])">提交單元二評量</button>
         <div class="feedback" id="quiz-1"></div>
       </div>
       <div class="step-footer">
@@ -886,6 +949,7 @@
         <ul class="clean-list">
           <li>掌握機器人導入三步驟：官方來源、最小授權、調整階級</li>
           <li>認識常見機器人類型並熟練斜線指令格式</li>
+          <li>學會設立測試頻道，避免正式區被指令洗版</li>
         </ul>
       </div>
       <div class="step-footer">
@@ -910,8 +974,19 @@
           <div class="info-tile"><strong>🎫 客服單與意見箱</strong>常見如 <strong>Ticket Tool</strong>，點擊按鈕建立私密諮詢頻道</div>
           <div class="info-tile"><strong>🧪 專用測試頻道</strong>先在隱藏的「#指令測試」測完，再開放給一般成員</div>
         </div>
+      </div>
+
+      <div class="card">
+        <h4>機器人常用斜線指令速查</h4>
+        <table class="ref-table">
+          <tr><th>指令範例</th><th>常見用途</th><th>小提醒</th></tr>
+          <tr><td><code>/help</code></td><td>查看機器人支援的所有指令與說明</td><td>剛裝好機器人建議先打一次</td></tr>
+          <tr><td><code>/timeout</code></td><td>對違規成員進行限時禁言</td><td>需確保機器人階級高於對方</td></tr>
+          <tr><td><code>/clear</code> 或 <code>/purge</code></td><td>批次清除頻道內的洗版訊息</td><td>使用前確認刪除筆數避免誤刪</td></tr>
+        </table>
         <div class="tip-box"><strong>常見誤區：</strong>已經不使用的舊機器人記得移出伺服器，減少潛在風險</div>
       </div>
+
       <div class="step-footer">
         <button class="btn btn-outline" onclick="subTab('u2',0)">← 上一步</button>
         <button class="btn btn-primary" onclick="subTab('u2',2)">開始操作：學習活動 →</button>
@@ -950,7 +1025,7 @@
 
     <div class="sub-panel" id="u2-p3">
       <div class="card">
-        <h4>單元三課後評量</h4>
+        <h4>單元三課後評量（共 3 題）</h4>
         <div class="quiz-item">
           <p class="quiz-q">Q1. 邀請第三方機器人時，最安全的做法是</p>
           <label class="quiz-opt"><input type="radio" name="q2_1" value="a"> 直接全選包含管理員的權限</label>
@@ -963,7 +1038,13 @@
           <label class="quiz-opt"><input type="radio" name="q2_2" value="b"> 對麥克風說話</label>
           <label class="quiz-opt"><input type="radio" name="q2_2" value="c"> 連按 5 次空白鍵</label>
         </div>
-        <button class="btn btn-primary" onclick="grade(2, ['b','a'])">提交單元三評量</button>
+        <div class="quiz-item">
+          <p class="quiz-q">Q3. 剛設定好機器人功能，建議先在哪個地方進行測試</p>
+          <label class="quiz-opt"><input type="radio" name="q2_3" value="a"> 公告頻道</label>
+          <label class="quiz-opt"><input type="radio" name="q2_3" value="b"> 隱藏的測試頻道</label>
+          <label class="quiz-opt"><input type="radio" name="q2_3" value="c"> 綜合聊天區</label>
+        </div>
+        <button class="btn btn-primary" onclick="grade(2, ['b','a','b'])">提交單元三評量</button>
         <div class="feedback" id="quiz-2"></div>
       </div>
       <div class="step-footer">
@@ -997,6 +1078,7 @@
         <ul class="clean-list">
           <li>懂得設定合適的驗證等級與 AutoMod 攔截規則</li>
           <li>了解異常湧入時的緊急應變步驟與管理員雙重驗證重要性</li>
+          <li>學會建立管理員專用的安全警報與異動紀錄頻道</li>
         </ul>
       </div>
       <div class="step-footer">
@@ -1021,8 +1103,18 @@
           <div class="flow-arrow">→</div>
           <div class="flow-step" style="border-color:var(--success);"><strong>自動處置</strong>封鎖訊息、通知管理員</div>
         </div>
+      </div>
+
+      <div class="card">
+        <h4>遇到大量假帳號湧入時的應變步驟</h4>
+        <div class="step-strip">
+          <div class="step-card"><span>第 1 步</span>到「伺服器設定 → 安全性操作」一鍵暫停邀請與私訊</div>
+          <div class="step-card"><span>第 2 步</span>查看管理員專屬的「安全紀錄」頻道，確認攻擊來源</div>
+          <div class="step-card"><span>第 3 步</span>批次移除違規帳號並刪除垃圾訊息，確認穩定後再恢復邀請</div>
+        </div>
         <div class="tip-box"><strong>常見誤區：</strong>把驗證等級直接拉到最高（綁定手機）可能讓部分新成員進不來，一般社群設在「中」通常就夠用</div>
       </div>
+
       <div class="step-footer">
         <button class="btn btn-outline" onclick="subTab('u3',0)">← 上一步</button>
         <button class="btn btn-primary" onclick="subTab('u3',2)">開始操作：學習活動 →</button>
@@ -1056,7 +1148,7 @@
 
     <div class="sub-panel" id="u3-p3">
       <div class="card">
-        <h4>單元四課後評量</h4>
+        <h4>單元四課後評量（共 3 題）</h4>
         <div class="quiz-item">
           <p class="quiz-q">Q1. 不靠第三方機器人，就能自動攔截大量提及與指定關鍵字的內建功能是</p>
           <label class="quiz-opt"><input type="radio" name="q3_1" value="a"> AutoMod 自動審核</label>
@@ -1069,7 +1161,13 @@
           <label class="quiz-opt"><input type="radio" name="q3_2" value="b"> 雙重驗證</label>
           <label class="quiz-opt"><input type="radio" name="q3_2" value="c"> 遊戲狀態顯示</label>
         </div>
-        <button class="btn btn-primary" onclick="grade(3, ['a','b'])">提交單元四評量</button>
+        <div class="quiz-item">
+          <p class="quiz-q">Q3. 伺服器突然湧入大量假帳號洗版時，第一步建議先做什麼</p>
+          <label class="quiz-opt"><input type="radio" name="q3_3" value="a"> 暫停邀請連結</label>
+          <label class="quiz-opt"><input type="radio" name="q3_3" value="b"> 更改伺服器圖示</label>
+          <label class="quiz-opt"><input type="radio" name="q3_3" value="c"> 關閉語音頻道</label>
+        </div>
+        <button class="btn btn-primary" onclick="grade(3, ['a','b','a'])">提交單元四評量</button>
         <div class="feedback" id="quiz-3"></div>
       </div>
       <div class="step-footer">
@@ -1253,7 +1351,7 @@
       const pick = document.querySelector(`input[name="q${idx}_${i+1}"]:checked`);
       if (!pick) {
         const el = document.getElementById('quiz-' + idx);
-        el.textContent = '⚠️ 請先完成兩道題目再提交';
+        el.textContent = '⚠️ 請先完成本單元的所有題目再提交';
         el.className = 'feedback show err';
         return;
       }
