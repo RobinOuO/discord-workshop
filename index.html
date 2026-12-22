@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discord 建站工作坊｜60分鐘互動實戰</title>
+<style>
+  :root {
+    --bg: #1E1F22;
+    --surface: #2B2D31;
+    --surface-alt: #313338;
+    --surface-hover: #383A40;
+    --primary: #5865F2;
+    --primary-hover: #4752C4;
+    --primary-soft: rgba(88, 101, 242, 0.18);
+    --success: #23A559;
+    --success-soft: rgba(35, 165, 89, 0.16);
+    --danger: #DA373C;
+    --danger-soft: rgba(218, 55, 60, 0.16);
+    --warn: #F0B232;
+    --warn-soft: rgba(240, 178, 50, 0.15);
+    --text: #F2F3F5;
+    --muted: #B5BAC1;
+    --border: #3F4147;
+    --base-font: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, sans-serif;
+  }
+
+  html { font-size: var(--base-font); }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 0;
+    margin: 0;
+  }
+
+  .app {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--surface);
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: none;
+  }
+
+  /* Topbar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 22px;
+    background: #232428;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.02rem;
+    color: #fff;
+  }
+
+  .brand-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 8px rgba(35, 165, 89, 0.65);
+  }
+
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nav-pill {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .nav-pill:hover { background: var(--surface-hover); color: #fff; }
+  .nav-pill.active { background: var(--primary); color: #fff; }
+  .nav-pill.done:not(.active) { border-color: var(--success); color: #8EE5B0; }
+
+  .topbar-right { display: flex; align-items: center; gap: 8px; }
+  .font-toggle {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 7px;
+    padding: 4px 9px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .progress-pill {
+    background: var(--primary-soft);
+    border: 1px solid rgba(88, 101, 242, 0.45);
+    color: #C9CDFB;
+    padding: 4px 11px;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* Main View Containers */
+  .view { display: none; padding: 24px 26px; animation: fadeIn 0.22s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Hero / Home */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 24px;
+    align-items: center;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #C9CDFB;
+    background: var(--primary-soft);
+    border: 1px solid rgba(88, 101, 242, 0.35);
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .hero h1 { font-size: 1.9rem; line-height: 1.28; color: #fff; margin-bottom: 10px; }
+  .hero p { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; }
+
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-success:hover { filter: brightness(0.92); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid #4E5058; }
+  .btn-outline:hover { background: var(--surface-hover); }
+  .btn-sm { padding: 5px 10px; font-size: 0.82rem; border-radius: 6px; }
+
+  .preview-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .preview-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    font-size: 0.88rem;
+    border-bottom: 1px dashed var(--border);
+  }
+  .toggle-row:last-of-type { border-bottom: none; }
+
+  .switch {
+    position: relative;
+    width: 40px; height: 22px;
+    background: #4E5058;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .switch.on { background: var(--success); }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.2s;
+  }
+  .switch.on::after { transform: translateX(18px); }
+
+  .preview-result {
+    margin-top: 10px;
+    background: #1E1F22;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    border-left: 3px solid var(--primary);
+  }
+
+  /* Home Case Cards */
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .case-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .case-top { display: flex; justify-content: space-between; align-items: center; }
+  .case-meta { font-size: 0.78rem; color: var(--warn); font-weight: 700; }
+  .case-card h3 { font-size: 1.15rem; color: #fff; margin: 6px 0 4px; }
+  .case-card p { font-size: 0.88rem; color: var(--muted); }
+
+  /* Unit Sub-tabs */
+  .unit-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .unit-head h2 { font-size: 1.45rem; color: #fff; }
+  .sub-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    background: #1E1F22;
+    padding: 5px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .sub-tab {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 9px 8px;
+    border-radius: 7px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .sub-tab:hover { color: #fff; background: #2B2D31; }
+  .sub-tab.active { background: var(--primary); color: #fff; }
+
+  .sub-panel { display: none; animation: fadeIn 0.2s ease; }
+  .sub-panel.active { display: block; }
+
+  /* Content Blocks */
+  .card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .card h4 { font-size: 1.05rem; color: #fff; margin-bottom: 8px; }
+  .card p { font-size: 0.92rem; color: var(--muted); }
+
+  .scenario-box {
+    background: linear-gradient(135deg, #232428 0%, #2B2D31 100%);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .scenario-box h4 { color: #C9CDFB; font-size: 0.92rem; margin-bottom: 6px; }
+  .scenario-box .big { font-size: 1.15rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .info-tile {
+    background: #2B2D31;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .info-tile strong { display: block; color: #fff; margin-bottom: 4px; font-size: 0.92rem; }
+
+  .tip-box {
+    margin-top: 12px;
+    background: var(--warn-soft);
+    border-left: 3px solid var(--warn);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    color: #F7D88B;
+  }
+
+  .step-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .step-card {
+    background: #1E1F22;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .step-card span {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #C9CDFB;
+    background: var(--primary-soft);
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+  }
+
+  /* Visual Mockups */
+  .dc-mockup {
+    background: #1E1F22;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 0.86rem;
+  }
+  .dc-cat-name { font-size: 0.72rem; font-weight: 800; color: #949BA4; margin-bottom: 5px; }
+  .dc-ch {
+    padding: 5px 8px;
+    border-radius: 5px;
+    margin-bottom: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #2B2D31;
+  }
+  .dc-pill { font-size: 0.68rem; padding: 1px 6px; border-radius: 4px; background: var(--primary); color: #fff; }
+  .dc-pill.lock { background: var(--danger); }
+  .dc-pill.slow { background: var(--warn); color: #1E1F22; font-weight: 700; }
+
+  /* Interactive Lab */
+  .lab-box {
+    background: #232428;
+    border: 1px dashed var(--primary);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .lab-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: #C9CDFB;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .game-card {
+    background: #2B2D31;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  .opt-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .opt-btn {
+    background: #383A40;
+    border: 1px solid #4E5058;
+    color: #fff;
+    padding: 8px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: all 0.18s;
+  }
+  .opt-btn:hover { background: var(--primary); border-color: var(--primary); }
+
+  .role-stack { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .role-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #2B2D31;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .role-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+
+  .perm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .perm-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #2B2D31;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .perm-card.danger-perm { border-color: rgba(218, 55, 60, 0.55); background: var(--danger-soft); }
+  .perm-card input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .flow-step {
+    flex: 1 1 150px;
+    background: #2B2D31;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .flow-step strong { display: block; color: #fff; margin-bottom: 3px; }
+  .flow-arrow { font-size: 1.2rem; color: var(--primary); font-weight: 800; }
+
+  .cmd-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .cmd-input {
+    flex: 1 1 200px;
+    padding: 8px 12px;
+    border: 1px solid #4E5058;
+    border-radius: 8px;
+    font-family: monospace;
+    background: #1E1F22;
+    color: #fff;
+  }
+
+  .feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--success-soft); color: #8EE5B0; border: 1px solid var(--success); }
+  .feedback.err { background: var(--danger-soft); color: #F8A5A8; border: 1px solid var(--danger); }
+
+  /* Quiz & Notes */
+  .quiz-item { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+  .quiz-item:last-of-type { border-bottom: none; }
+  .quiz-q { font-weight: 700; margin-bottom: 6px; font-size: 0.92rem; color: #fff; }
+  .quiz-opt {
+    display: block;
+    background: #2B2D31;
+    border: 1px solid var(--border);
+    padding: 8px 11px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    font-size: 0.88rem;
+  }
+  .quiz-opt:hover { border-color: var(--primary); }
+  .quiz-opt input { margin-right: 7px; accent-color: var(--primary); }
+
+  .note-box {
+    width: 100%;
+    min-height: 62px;
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid #4E5058;
+    background: #1E1F22;
+    color: #fff;
+    font-size: 0.88rem;
+    resize: vertical;
+  }
+
+  .clean-list { padding-left: 20px; color: var(--muted); font-size: 0.92rem; }
+  .clean-list li { margin-bottom: 5px; }
+  .clean-list strong { color: #fff; }
+
+  .step-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  code { background: #1E1F22; padding: 1px 5px; border-radius: 4px; color: #C9CDFB; font-size: 0.9em; }
+
+  @media (max-width: 780px) {
+    .hero, .case-grid { grid-template-columns: 1fr; }
+    .sub-tabs { grid-template-columns: repeat(2, 1fr); }
+    .view { padding: 16px; }
+    .flow-arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span>Discord 建站工作坊</div>
+    <nav class="nav-pills">
+      <button class="nav-pill active" id="nav-home" onclick="goView('home')">首頁</button>
+      <button class="nav-pill" id="nav-u0" onclick="goView('u0')">單元一</button>
+      <button class="nav-pill" id="nav-u1" onclick="goView('u1')">單元二</button>
+      <button class="nav-pill" id="nav-u2" onclick="goView('u2')">單元三</button>
+      <button class="nav-pill" id="nav-u3" onclick="goView('u3')">單元四</button>
+    </nav>
+    <div class="topbar-right">
+      <button class="font-toggle" onclick="toggleFont()" id="fontBtn">A / A+</button>
+      <div class="progress-pill"><span id="progressText">完成 0 / 4</span></div>
+    </div>
+  </header>
+
+  <!-- HOME VIEW -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <div>
+        <span class="tag">60 分鐘實戰工作坊・4 大單元・含互動模擬</span>
+        <h1>打造秩序井然的 Discord 伺服器與機器人</h1>
+        <p>從頻道架構、社群新手引導、身分組權限階層，到機器人安全授權與 AutoMod 防炸群，每個單元都分成「引言、學習內容、學習活動、學習評量」四個步驟</p>
+        <button class="btn btn-primary" onclick="goView('u0')">開始第一單元 →</button>
+      </div>
+      <div class="preview-card">
+        <div class="preview-header">
+          <span>⚡ 社群開關即時模擬</span>
+          <span id="simScore" style="color:var(--warn);">解鎖 1/3</span>
+        </div>
+        <div class="toggle-row">
+          <span>啟用社群模式</span>
+          <div class="switch on" id="sw1" onclick="toggleSim('sw1')"></div>
+        </div>
+        <div class="toggle-row">
+          <span>新手入門引導</span>
+          <div class="switch" id="sw2" onclick="toggleSim('sw2')"></div>
+        </div>
+        <div class="toggle-row">
+          <span>內建 AutoMod 防洗版</span>
+          <div class="switch" id="sw3" onclick="toggleSim('sw3')"></div>
+        </div>
+        <div class="preview-result" id="simResult">目前解鎖：公告與論壇頻道，點選開關試試看</div>
+      </div>
+    </div>
+
+    <div class="case-grid">
+      <div class="case-card">
+        <div>
+          <div class="case-top"><span class="tag" style="margin:0;">單元一</span><span class="case-meta">15 分鐘・互動配對</span></div>
+          <h3>架構與社群設置</h3>
+          <p>用分類分流對話，開啟社群模式解鎖公告、論壇、新手入門與伺服器指南</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="goView('u0')">進入單元一 →</button>
+      </div>
+      <div class="case-card">
+        <div>
+          <div class="case-top"><span class="tag" style="margin:0;">單元二</span><span class="case-meta">15 分鐘・階級排序</span></div>
+          <h3>身分組與權限管理</h3>
+          <p>掌握由上而下的管理原則、清理 @everyone 危險權限與頻道覆寫規則</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="goView('u1')">進入單元二 →</button>
+      </div>
+      <div class="case-card">
+        <div>
+          <div class="case-top"><span class="tag" style="margin:0;">單元三</span><span class="case-meta">15 分鐘・授權安檢</span></div>
+          <h3>機器人邀請與設置</h3>
+          <p>分辨官方邀請來源、審查最小權限，並練習斜線指令的基本操作</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="goView('u2')">進入單元三 →</button>
+      </div>
+      <div class="case-card">
+        <div>
+          <div class="case-top"><span class="tag" style="margin:0;">單元四</span><span class="case-meta">15 分鐘・防詐守門</span></div>
+          <h3>自動化與防炸群安全</h3>
+          <p>搭配驗證等級、AutoMod 自動審核與管理員雙重驗證，打造三層防禦</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="goView('u3')">進入單元四 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIT 1 -->
+  <section class="view" id="view-u0">
+    <div class="unit-head">
+      <h2>單元一：架構與社群設置</h2>
+      <span class="tag" style="margin:0;">建議 15 分鐘</span>
+    </div>
+    <div class="sub-tabs" id="tabs-u0">
+      <button class="sub-tab active" onclick="subTab('u0',0)">01 引言</button>
+      <button class="sub-tab" onclick="subTab('u0',1)">02 學習內容</button>
+      <button class="sub-tab" onclick="subTab('u0',2)">03 學習活動</button>
+      <button class="sub-tab" onclick="subTab('u0',3)">04 學習評量</button>
+    </div>
+
+    <div class="sub-panel active" id="u0-p0">
+      <div class="scenario-box">
+        <h4>管理員難題</h4>
+        <div class="big">為什麼新成員進群 3 分鐘就安靜離開了</div>
+        <p>最常見的原因不是話題無聊，而是所有公告、問題與閒聊都擠在同一個頻道，新手不知道規則在哪，也不知道第一步該做什麼</p>
+      </div>
+      <div class="card">
+        <h4>本單元目標</h4>
+        <ul class="clean-list">
+          <li>學會開啟社群模式，解鎖公告、論壇、新手入門與伺服器指南</li>
+          <li>能依照使用情境將頻道分門別類，避免資訊互相干擾</li>
+        </ul>
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="goView('home')">← 回首頁</button>
+        <button class="btn btn-primary" onclick="subTab('u0',1)">下一步：學習內容 →</button>
+      </div>
+    </div>
+
+    <div class="sub-panel" id="u0-p1">
+      <div class="card">
+        <h4>核心概念與社群工具</h4>
+        <div class="info-grid">
+          <div class="info-tile"><strong>📣 公告頻道</strong>只讓管理員發文，其他伺服器可以按「追蹤」自動轉發消息</div>
+          <div class="info-tile"><strong>🗂️ 論壇頻道</strong>每則提問獨立成一張卡片，支援標籤篩選，找資料不再被洗掉</div>
+          <div class="info-tile"><strong>🧭 新手入門</strong>新成員進群時先回答幾個問題，系統自動分配身分組與預設頻道</div>
+          <div class="info-tile"><strong>📜 伺服器指南</strong>像歡迎首頁一樣，列出進群必做的 3～5 個小任務</div>
+        </div>
+        <div class="step-strip">
+          <div class="step-card"><span>步驟 1</span>進入「伺服器設定 → 社群」，開啟社群模式並指定規則與更新頻道</div>
+          <div class="step-card"><span>步驟 2</span>建立 3～4 個分類，統一加上小圖示讓側邊欄更好掃視</div>
+          <div class="step-card"><span>步驟 3</span>設定「規則篩選」，讓新成員同意群規後才能開始發言</div>
+        </div>
+        <div class="dc-mockup">
+          <div>
+            <div class="dc-cat-name">▾ 📌 必看資訊區</div>
+            <div class="dc-ch"><span>📣 活動公告</span><span class="dc-pill">公告頻道</span></div>
+            <div class="dc-ch"><span>📜 伺服器規則</span><span class="dc-pill lock">唯讀</span></div>
+            <div class="dc-ch"><span>🧭 伺服器指南</span><span class="dc-pill">導覽頁</span></div>
+          </div>
+          <div>
+            <div class="dc-cat-name">▾ 💬 交流與討論</div>
+            <div class="dc-ch"><span># 綜合聊天</span><span class="dc-pill slow">慢速 5s</span></div>
+            <div class="dc-ch"><span>🗂️ 問題求助區</span><span class="dc-pill">論壇頻道</span></div>
+            <div class="dc-ch"><span>🔒 管理員專用</span><span class="dc-pill lock">隱藏</span></div>
+          </div>
+        </div>
+        <div class="tip-box"><strong>常見誤區：</strong>頻道不是開越多越好，初期建議控制在 8～12 個核心頻道，避免討論被分散到冷清的空頻道</div>
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="subTab('u0',0)">← 上一步</button>
+        <button class="btn btn-primary" onclick="subTab('u0',2)">開始操作：學習活動 →</button>
+      </div>
+    </div>
+
+    <div class="sub-panel" id="u0-p2">
+      <div class="lab-box">
+        <div class="lab-status">
+          <span>互動關卡：頻道分類配對挑戰</span>
+          <span id="g1-progress">第 1 / 4 題</span>
+        </div>
+        <p style="font-size:0.88rem; color:var(--muted);">請幫以下需求選擇最適合的 Discord 頻道類型</p>
+        <div class="game-card" id="g1-question"></div>
+        <div class="opt-group">
+          <button class="opt-btn" onclick="answerG1('announcement')">📣 公告頻道</button>
+          <button class="opt-btn" onclick="answerG1('forum')">🗂️ 論壇頻道</button>
+          <button class="opt-btn" onclick="answerG1('slow')">⏱️ 一般文字＋慢速模式</button>
+        </div>
+        <div class="feedback" id="g1-fb"></div>
+        <button class="btn btn-outline btn-sm" id="g1-next" style="margin-top:10px; display:none;" onclick="nextG1()">下一題 →</button>
+      </div>
+      <div class="card" style="margin-top:14px;">
+        <h4>重點回顧與討論筆記</h4>
+        <textarea class="note-box" placeholder="如果你的群組要開「新手入門」，你想讓新人進群先選哪 2 個身分組"></textarea>
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="subTab('u0',1)">← 上一步</button>
+        <button class="btn btn-primary" onclick="subTab('u0',3)">前往評量 →</button>
+      </div>
+    </div>
+
+    <div class="sub-panel" id="u0-p3">
+      <div class="card">
+        <h4>單元一課後評量</h4>
+        <div class="quiz-item">
+          <p class="quiz-q">Q1. 想使用「論壇頻道」與「新手入門」，必須先開啟什麼</p>
+          <label class="quiz-opt"><input type="radio" name="q0_1" value="a"> 啟用社群模式</label>
+          <label class="quiz-opt"><input type="radio" name="q0_1" value="b"> 開發者模式</label>
+          <label class="quiz-opt"><input type="radio" name="q0_1" value="c"> 伺服器加成等級 3</label>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-q">Q2. 哪個內建功能最適合用來給新成員「進群必做任務清單與歡迎導覽」</p>
+          <label class="quiz-opt"><input type="radio" name="q0_2" value="a"> 伺服器指南</label>
+          <label class="quiz-opt"><input type="radio" name="q0_2" value="b"> 刪除舊頻道</label>
+          <label class="quiz-opt"><input type="radio" name="q0_2" value="c"> 語音變聲器</label>
+        </div>
+        <button class="btn btn-primary" onclick="grade(0, ['a','a'])">提交單元一評量</button>
+        <div class="feedback" id="quiz-0"></div>
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="subTab('u0',2)">← 上一步</button>
+        <button class="btn btn-success" onclick="goView('u1')">進入單元二 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIT 2 -->
+  <section class="view" id="view-u1">
+    <div class="unit-head">
+      <h2>單元二：身分組與權限管理</h2>
+      <span class="tag" style="margin:0;">建議 15 分鐘</span>
+    </div>
+    <div class="sub-tabs" id="tabs-u1">
+      <button class="sub-tab active" onclick="subTab('u1',0)">01 引言</button>
+      <button class="sub-tab" onclick="subTab('u1',1)">02 學習內容</button>
+      <button class="sub-tab" onclick="subTab('u1',2)">03 學習活動</button>
+      <button class="sub-tab" onclick="subTab('u1',3)">04 學習評量</button>
+    </div>
+
+    <div class="sub-panel active" id="u1-p0">
+      <div class="scenario-box">
+        <h4>管理員難題</h4>
+        <div class="big">為什麼我幫機器人開了管理身分組，它還是不能給新人發組</div>
+        <p>Discord 的身分組不是只看你有沒有打勾權限，還要看你在「身分組列表」裡站得夠不夠高</p>
+      </div>
+      <div class="card">
+        <h4>本單元目標</h4>
+        <ul class="clean-list">
+          <li>理解「由上而下管理」的階層原則與頻道覆寫規則</li>
+          <li>知道如何清理 <code>@everyone</code> 的危險權限</li>
+        </ul>
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="goView('home')">← 回首頁</button>
+        <button class="btn btn-primary" onclick="subTab('u1',1)">下一步：學習內容 →</button>
+      </div>
+    </div>
+
+    <div class="sub-panel" id="u1-p1">
+      <div class="card">
+        <h4>權限運作兩大規則</h4>
+        <div class="info-grid">
+          <div class="info-tile"><strong>1️⃣ 清理 @everyone</strong>建議關閉 <code>提及 @everyone / @here</code>、管理頻道、管理網路鉤子等危險權限</div>
+          <div class="info-tile"><strong>2️⃣ 頻道覆寫三種符號</strong><code>✗</code> 代表強制關閉、<code>/</code> 代表跟隨身分組、<code>✓</code> 代表強制開啟</div>
+          <div class="info-tile"><strong>3️⃣ 機器人位置</strong>想讓機器人自動幫人上身分組，必須把它的身分組拖到「目標身分組」上方</div>
+          <div class="info-tile"><strong>4️⃣ 分類同步</strong>把權限設在「分類」上，底下的新頻道就會自動繼承，省時又不漏設</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px; max-width:460px; margin-top:12px;">
+          <div class="role-item" style="background:rgba(240,178,50,0.12); border-color:var(--warn);"><span><span class="role-dot" style="background:#F0B232;"></span>👑 服主</span><small style="color:var(--muted);">最高權限</small></div>
+          <div class="role-item"><span><span class="role-dot" style="background:#DA373C;"></span>🛡️ 管理員</span><small style="color:var(--muted);">管理頻道與成員</small></div>
+          <div class="role-item"><span><span class="role-dot" style="background:#5865F2;"></span>🤖 管理機器人</span><small style="color:var(--muted);">必須在一般成員之上</small></div>
+          <div class="role-item"><span><span class="role-dot" style="background:#23A559;"></span>👤 一般成員</span><small style="color:var(--muted);">基礎發言權限</small></div>
+        </div>
+        <div class="tip-box"><strong>常見誤區：</strong>不要為了圖方便把所有幹部都勾選「管理員」，一旦其中一個人的帳號被盜，對方就能刪除整個伺服器</div>
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="subTab('u1',0)">← 上一步</button>
+        <button class="btn btn-primary" onclick="subTab('u1',2)">開始操作：學習活動 →</button>
+      </div>
+    </div>
+
+    <div class="sub-panel" id="u1-p2">
+      <div class="lab-box">
+        <div class="lab-status">
+          <span>互動關卡：修復亂掉的身分組順序</span>
+          <span>目標：管理員 → 機器人 → 版主 → 一般成員</span>
+        </div>
+        <div class="role-stack" id="roleGameList"></div>
+        <button class="btn btn-success btn-sm" style="margin-top:10px;" onclick="checkRoleOrder()">檢查排序</button>
+        <div class="feedback" id="g2-fb"></div>
+      </div>
+      <div class="card" style="margin-top:14px;">
+        <h4>重點回顧與討論筆記</h4>
+        <textarea class="note-box" placeholder="寫下你伺服器最常遇到權限衝突的情境"></textarea>
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="subTab('u1',1)">← 上一步</button>
+        <button class="btn btn-primary" onclick="subTab('u1',3)">前往評量 →</button>
+      </div>
+    </div>
+
+    <div class="sub-panel" id="u1-p3">
+      <div class="card">
+        <h4>單元二課後評量</h4>
+        <div class="quiz-item">
+          <p class="quiz-q">Q1. 想把某個頻道設成「只有管理員看得到」，最正確的做法是</p>
+          <label class="quiz-opt"><input type="radio" name="q1_1" value="a"> 在頻道權限關閉 @everyone「檢視頻道」，開啟管理員「檢視頻道」</label>
+          <label class="quiz-opt"><input type="radio" name="q1_1" value="b"> 把頻道名稱改成「禁止進入」</label>
+          <label class="quiz-opt"><input type="radio" name="q1_1" value="c"> 開啟 @everyone 的管理員權限</label>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-q">Q2. 機器人無法幫新成員自動上身分組，最常見的原因是</p>
+          <label class="quiz-opt"><input type="radio" name="q1_2" value="a"> 機器人的身分組位置低於目標身分組</label>
+          <label class="quiz-opt"><input type="radio" name="q1_2" value="b"> 伺服器人數太少</label>
+          <label class="quiz-opt"><input type="radio" name="q1_2" value="c"> 成員沒有頭貼</label>
+        </div>
+        <button class="btn btn-primary" onclick="grade(1, ['a','a'])">提交單元二評量</button>
+        <div class="feedback" id="quiz-1"></div>
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="subTab('u1',2)">← 上一步</button>
+        <button class="btn btn-success" onclick="goView('u2')">進入單元三 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIT 3 -->
+  <section class="view" id="view-u2">
+    <div class="unit-head">
+      <h2>單元三：機器人邀請與基本設置</h2>
+      <span class="tag" style="margin:0;">建議 15 分鐘</span>
+    </div>
+    <div class="sub-tabs" id="tabs-u2">
+      <button class="sub-tab active" onclick="subTab('u2',0)">01 引言</button>
+      <button class="sub-tab" onclick="subTab('u2',1)">02 學習內容</button>
+      <button class="sub-tab" onclick="subTab('u2',2)">03 學習活動</button>
+      <button class="sub-tab" onclick="subTab('u2',3)">04 學習評量</button>
+    </div>
+
+    <div class="sub-panel active" id="u2-p0">
+      <div class="scenario-box">
+        <h4>管理員難題</h4>
+        <div class="big">裝機器人時一路按「下一步」，會發生什麼事</div>
+        <p>來路不明或權限過大的機器人可能變成伺服器破口，學會分辨安全來源與審查授權，才能安心享受自動化</p>
+      </div>
+      <div class="card">
+        <h4>本單元目標</h4>
+        <ul class="clean-list">
+          <li>掌握機器人導入三步驟：官方來源、最小授權、調整階級</li>
+          <li>認識常見機器人類型並熟練斜線指令格式</li>
+        </ul>
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="goView('home')">← 回首頁</button>
+        <button class="btn btn-primary" onclick="subTab('u2',1)">下一步：學習內容 →</button>
+      </div>
+    </div>
+
+    <div class="sub-panel" id="u2-p1">
+      <div class="card">
+        <h4>安全導入三步驟與常見工具</h4>
+        <div class="flow-row">
+          <div class="flow-step"><strong>1. 官方來源</strong>從官網或 Discord 應用程式目錄邀請</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><strong>2. 最小授權</strong>只勾需要的功能，慎給管理員</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><strong>3. 調整階級</strong>把機器人身分組拖到一般成員上方</div>
+        </div>
+        <div class="info-grid">
+          <div class="info-tile"><strong>👋 歡迎詞與領身分組</strong>常見如 <strong>Carl-bot</strong>、<strong>Sapphire</strong>，可用按鈕自助領組</div>
+          <div class="info-tile"><strong>🛡️ 秩序管理與日誌</strong>常見如 <strong>Dyno</strong>、<strong>Wick</strong>，負責警告、禁言與紀錄異動</div>
+          <div class="info-tile"><strong>🎫 客服單與意見箱</strong>常見如 <strong>Ticket Tool</strong>，點擊按鈕建立私密諮詢頻道</div>
+          <div class="info-tile"><strong>🧪 專用測試頻道</strong>先在隱藏的「#指令測試」測完，再開放給一般成員</div>
+        </div>
+        <div class="tip-box"><strong>常見誤區：</strong>已經不使用的舊機器人記得移出伺服器，減少潛在風險</div>
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="subTab('u2',0)">← 上一步</button>
+        <button class="btn btn-primary" onclick="subTab('u2',2)">開始操作：學習活動 →</button>
+      </div>
+    </div>
+
+    <div class="sub-panel" id="u2-p2">
+      <div class="lab-box">
+        <div class="lab-status">
+          <span>互動關卡：機器人權限安檢員</span>
+          <span>任務：取消不必要的危險權限</span>
+        </div>
+        <p style="font-size:0.88rem; color:var(--muted);">假設你只打算裝一個「發歡迎詞＋自動上身分組」的機器人，請取消勾選不需要的危險權限</p>
+        <div class="perm-grid">
+          <label class="perm-card"><span>✅ 發送訊息</span><input type="checkbox" id="p-send" checked></label>
+          <label class="perm-card"><span>✅ 管理身分組</span><input type="checkbox" id="p-role" checked></label>
+          <label class="perm-card danger-perm"><span>⚠️ 管理員</span><input type="checkbox" id="p-admin" checked></label>
+          <label class="perm-card danger-perm"><span>⚠️ 踢出或封鎖成員</span><input type="checkbox" id="p-ban" checked></label>
+        </div>
+        <button class="btn btn-success btn-sm" style="margin-top:10px;" onclick="checkOAuth()">完成安檢</button>
+        <div class="feedback" id="g3-fb"></div>
+
+        <hr style="border:none; border-top:1px dashed var(--border); margin:16px 0;">
+        <p style="font-size:0.88rem; color:var(--muted);">加碼練習：輸入現代機器人最常見的斜線「幫助指令」（提示：<code>/</code> 開頭）</p>
+        <div class="cmd-row">
+          <input type="text" class="cmd-input" id="cmdInput" placeholder="例如：/help">
+          <button class="btn btn-primary btn-sm" onclick="checkCmd()">測試指令</button>
+        </div>
+        <div class="feedback" id="cmd-fb"></div>
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="subTab('u2',1)">← 上一步</button>
+        <button class="btn btn-primary" onclick="subTab('u2',3)">前往評量 →</button>
+      </div>
+    </div>
+
+    <div class="sub-panel" id="u2-p3">
+      <div class="card">
+        <h4>單元三課後評量</h4>
+        <div class="quiz-item">
+          <p class="quiz-q">Q1. 邀請第三方機器人時，最安全的做法是</p>
+          <label class="quiz-opt"><input type="radio" name="q2_1" value="a"> 直接全選包含管理員的權限</label>
+          <label class="quiz-opt"><input type="radio" name="q2_1" value="b"> 從官方來源邀請，並依功能需求審查授權權限</label>
+          <label class="quiz-opt"><input type="radio" name="q2_1" value="c"> 點擊陌生人私訊的連結</label>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-q">Q2. 現代 Discord 機器人最常見的指令格式是</p>
+          <label class="quiz-opt"><input type="radio" name="q2_2" value="a"> 以斜線 <code>/</code> 開頭的斜線指令</label>
+          <label class="quiz-opt"><input type="radio" name="q2_2" value="b"> 對麥克風說話</label>
+          <label class="quiz-opt"><input type="radio" name="q2_2" value="c"> 連按 5 次空白鍵</label>
+        </div>
+        <button class="btn btn-primary" onclick="grade(2, ['b','a'])">提交單元三評量</button>
+        <div class="feedback" id="quiz-2"></div>
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="subTab('u2',2)">← 上一步</button>
+        <button class="btn btn-success" onclick="goView('u3')">進入單元四 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIT 4 -->
+  <section class="view" id="view-u3">
+    <div class="unit-head">
+      <h2>單元四：自動化與防炸群安全</h2>
+      <span class="tag" style="margin:0;">建議 15 分鐘</span>
+    </div>
+    <div class="sub-tabs" id="tabs-u3">
+      <button class="sub-tab active" onclick="subTab('u3',0)">01 引言</button>
+      <button class="sub-tab" onclick="subTab('u3',1)">02 學習內容</button>
+      <button class="sub-tab" onclick="subTab('u3',2)">03 學習活動</button>
+      <button class="sub-tab" onclick="subTab('u3',3)">04 學習評量</button>
+    </div>
+
+    <div class="sub-panel active" id="u3-p0">
+      <div class="scenario-box">
+        <h4>管理員難題</h4>
+        <div class="big">半夜群組被假帳號灌滿釣魚連結怎麼辦</div>
+        <p>靠人工半夜刪訊息太累了，善用 Discord 官方內建的三層防線，就能在假帳號出現的第一時間自動擋下來</p>
+      </div>
+      <div class="card">
+        <h4>本單元目標</h4>
+        <ul class="clean-list">
+          <li>懂得設定合適的驗證等級與 AutoMod 攔截規則</li>
+          <li>了解異常湧入時的緊急應變步驟與管理員雙重驗證重要性</li>
+        </ul>
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="goView('home')">← 回首頁</button>
+        <button class="btn btn-primary" onclick="subTab('u3',1)">下一步：學習內容 →</button>
+      </div>
+    </div>
+
+    <div class="sub-panel" id="u3-p1">
+      <div class="card">
+        <h4>三層安全防禦機制</h4>
+        <div class="info-grid">
+          <div class="info-tile"><strong>🔐 驗證等級</strong>建議至少設為「低（已驗證信箱）」或「中（註冊超過 5 分鐘）」</div>
+          <div class="info-tile"><strong>🤖 內建 AutoMod</strong>自動攔截大量提及、垃圾訊息與黑名單關鍵字或網址</div>
+          <div class="info-tile"><strong>📱 管理員雙重驗證</strong>防止管理員帳號被盜，避免整個伺服器被惡意刪除</div>
+          <div class="info-tile"><strong>🚨 緊急暫停邀請</strong>遇到大量假帳號湧入時，先暫停邀請連結再慢慢清理</div>
+        </div>
+        <div class="flow-row">
+          <div class="flow-step"><strong>成員送出訊息</strong>文字 / 連結 / 提及</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step" style="border-color:var(--primary);"><strong>AutoMod 掃描</strong>比對黑名單與洗版規則</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step" style="border-color:var(--success);"><strong>自動處置</strong>封鎖訊息、通知管理員</div>
+        </div>
+        <div class="tip-box"><strong>常見誤區：</strong>把驗證等級直接拉到最高（綁定手機）可能讓部分新成員進不來，一般社群設在「中」通常就夠用</div>
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="subTab('u3',0)">← 上一步</button>
+        <button class="btn btn-primary" onclick="subTab('u3',2)">開始操作：學習活動 →</button>
+      </div>
+    </div>
+
+    <div class="sub-panel" id="u3-p2">
+      <div class="lab-box">
+        <div class="lab-status">
+          <span>互動關卡：AutoMod 防詐守門員</span>
+          <span id="g4-progress">第 1 / 4 則</span>
+        </div>
+        <p style="font-size:0.88rem; color:var(--muted);">你是伺服器的 AutoMod，請判斷這則訊息該「放行」還是「攔截」</p>
+        <div class="game-card" id="g4-msg"></div>
+        <div class="opt-group">
+          <button class="opt-btn" onclick="answerG4('allow')">✅ 放行訊息</button>
+          <button class="opt-btn" onclick="answerG4('block')">🚫 立即攔截</button>
+        </div>
+        <div class="feedback" id="g4-fb"></div>
+        <button class="btn btn-outline btn-sm" id="g4-next" style="margin-top:10px; display:none;" onclick="nextG4()">下一則 →</button>
+      </div>
+      <div class="card" style="margin-top:14px;">
+        <h4>總結筆記</h4>
+        <textarea class="note-box" placeholder="今天 60 分鐘結束後，你最想先幫伺服器加上哪一層保護"></textarea>
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="subTab('u3',1)">← 上一步</button>
+        <button class="btn btn-primary" onclick="subTab('u3',3)">前往評量 →</button>
+      </div>
+    </div>
+
+    <div class="sub-panel" id="u3-p3">
+      <div class="card">
+        <h4>單元四課後評量</h4>
+        <div class="quiz-item">
+          <p class="quiz-q">Q1. 不靠第三方機器人，就能自動攔截大量提及與指定關鍵字的內建功能是</p>
+          <label class="quiz-opt"><input type="radio" name="q3_1" value="a"> AutoMod 自動審核</label>
+          <label class="quiz-opt"><input type="radio" name="q3_1" value="b"> 活動日曆</label>
+          <label class="quiz-opt"><input type="radio" name="q3_1" value="c"> 表情符號包</label>
+        </div>
+        <div class="quiz-item">
+          <p class="quiz-q">Q2. 防止管理員帳號被盜導致伺服器被刪除，應該要求管理員開啟</p>
+          <label class="quiz-opt"><input type="radio" name="q3_2" value="a"> 深色模式</label>
+          <label class="quiz-opt"><input type="radio" name="q3_2" value="b"> 雙重驗證</label>
+          <label class="quiz-opt"><input type="radio" name="q3_2" value="c"> 遊戲狀態顯示</label>
+        </div>
+        <button class="btn btn-primary" onclick="grade(3, ['a','b'])">提交單元四評量</button>
+        <div class="feedback" id="quiz-3"></div>
+      </div>
+      <div class="step-footer">
+        <button class="btn btn-outline" onclick="subTab('u3',2)">← 上一步</button>
+        <button class="btn btn-success" onclick="goView('home')">回到首頁總覽</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  let largeFont = false;
+  function toggleFont() {
+    largeFont = !largeFont;
+    document.documentElement.style.setProperty('--base-font', largeFont ? '18px' : '16px');
+    document.getElementById('fontBtn').textContent = largeFont ? 'A- / A' : 'A / A+';
+  }
+
+  function goView(id) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+    document.getElementById('view-' + id).classList.add('active');
+    document.getElementById('nav-' + id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function subTab(unit, idx) {
+    const tabs = document.querySelectorAll('#tabs-' + unit + ' .sub-tab');
+    tabs.forEach((t, i) => t.classList.toggle('active', i === idx));
+    for (let i = 0; i < 4; i++) {
+      document.getElementById(unit + '-p' + i).classList.toggle('active', i === idx);
+    }
+  }
+
+  function toggleSim(id) {
+    document.getElementById(id).classList.toggle('on');
+    const s1 = document.getElementById('sw1').classList.contains('on');
+    const s2 = document.getElementById('sw2').classList.contains('on');
+    const s3 = document.getElementById('sw3').classList.contains('on');
+    const count = (s1?1:0)+(s2?1:0)+(s3?1:0);
+    document.getElementById('simScore').textContent = `解鎖 ${count}/3`;
+    const list = [];
+    if (s1) list.push('公告與論壇');
+    if (s2) list.push('新手問答領組');
+    if (s3) list.push('AutoMod 防護');
+    document.getElementById('simResult').textContent = count ? `目前解鎖：${list.join('、')}` : '尚未開啟任何進階功能';
+  }
+
+  // Game 1
+  const g1Data = [
+    { q: '「每週五公布重要活動時間，不想讓成員在下面洗版聊天」', a: 'announcement', ok: '公告頻道最乾淨，還能讓其他伺服器追蹤' },
+    { q: '「成員問作業或技術問題，希望每個問題都有獨立討論串」', a: 'forum', ok: '論壇頻道讓每個問題變成一張卡片，好搜尋不雜亂' },
+    { q: '「#簽到區 常常有人連續狂傳 10 次早安洗版」', a: 'slow', ok: '開啟慢速模式（如 5～15 秒）就能有效防洗版' },
+    { q: '「社團幹部想發布合作公告，希望友社伺服器也能同步收到」', a: 'announcement', ok: '公告頻道支援跨伺服器追蹤功能' }
+  ];
+  let g1Idx = 0;
+  function renderG1() {
+    document.getElementById('g1-progress').textContent = `第 ${g1Idx+1} / ${g1Data.length} 題`;
+    document.getElementById('g1-question').textContent = g1Data[g1Idx].q;
+    document.getElementById('g1-fb').className = 'feedback';
+    document.getElementById('g1-next').style.display = 'none';
+  }
+  function answerG1(pick) {
+    const cur = g1Data[g1Idx];
+    const fb = document.getElementById('g1-fb');
+    if (pick === cur.a) {
+      fb.textContent = '✅ 答對了，' + cur.ok;
+      fb.className = 'feedback show ok';
+      if (g1Idx < g1Data.length - 1) document.getElementById('g1-next').style.display = 'inline-flex';
+    } else {
+      fb.textContent = '❌ 這個頻道類型不太適合，再換一個試試看';
+      fb.className = 'feedback show err';
+    }
+  }
+  function nextG1() { g1Idx++; renderG1(); }
+
+  // Game 2
+  let roles = [
+    { id: 'member', label: '👤 一般成員', color: '#23A559' },
+    { id: 'mod', label: '🔧 版主', color: '#F0B232' },
+    { id: 'admin', label: '🛡️ 管理員', color: '#DA373C' },
+    { id: 'bot', label: '🤖 機器人', color: '#5865F2' }
+  ];
+  function renderRoles() {
+    const wrap = document.getElementById('roleGameList');
+    wrap.innerHTML = '';
+    roles.forEach((r, i) => {
+      const div = document.createElement('div');
+      div.className = 'role-item';
+      div.innerHTML = `
+        <span><span class="role-dot" style="background:${r.color};"></span>${r.label}</span>
+        <div style="display:flex; gap:5px;">
+          <button class="btn btn-outline btn-sm" onclick="moveRole(${i},-1)" ${i===0?'disabled':''}>↑</button>
+          <button class="btn btn-outline btn-sm" onclick="moveRole(${i},1)" ${i===roles.length-1?'disabled':''}>↓</button>
+        </div>`;
+      wrap.appendChild(div);
+    });
+  }
+  function moveRole(i, dir) {
+    const j = i + dir;
+    if (j < 0 || j >= roles.length) return;
+    [roles[i], roles[j]] = [roles[j], roles[i]];
+    renderRoles();
+  }
+  function checkRoleOrder() {
+    const target = ['admin', 'bot', 'mod', 'member'];
+    const ok = roles.every((r, i) => r.id === target[i]);
+    const fb = document.getElementById('g2-fb');
+    if (ok) {
+      fb.textContent = '🎉 排序完全正確，這樣機器人和版主都能正常管理下方的身分組了';
+      fb.className = 'feedback show ok';
+    } else {
+      fb.textContent = '❌ 順序還不對，目標由上而下為：管理員 → 機器人 → 版主 → 一般成員';
+      fb.className = 'feedback show err';
+    }
+  }
+
+  // Game 3
+  function checkOAuth() {
+    const send = document.getElementById('p-send').checked;
+    const role = document.getElementById('p-role').checked;
+    const admin = document.getElementById('p-admin').checked;
+    const ban = document.getElementById('p-ban').checked;
+    const fb = document.getElementById('g3-fb');
+    if (send && role && !admin && !ban) {
+      fb.textContent = '✅ 完美安檢，保留必要權限並擋下危險權限';
+      fb.className = 'feedback show ok';
+    } else {
+      fb.textContent = '⚠️ 請勾選「發送訊息」與「管理身分組」，並取消勾選「管理員」與「踢出或封鎖成員」';
+      fb.className = 'feedback show err';
+    }
+  }
+  function checkCmd() {
+    const val = document.getElementById('cmdInput').value.trim().toLowerCase();
+    const fb = document.getElementById('cmd-fb');
+    if (val === '/help') {
+      fb.textContent = '✅ 完全正確，/help 是最標準的查詢指令';
+      fb.className = 'feedback show ok';
+    } else if (val.startsWith('/')) {
+      fb.textContent = '💡 格式正確，試著輸入 /help 看看';
+      fb.className = 'feedback show err';
+    } else {
+      fb.textContent = '❌ 斜線指令必須以「/」開頭';
+      fb.className = 'feedback show err';
+    }
+  }
+
+  // Game 4
+  const g4Data = [
+    { msg: '「大家好，我是剛加入的新成員，請問哪邊可以看活動規則」', a: 'allow', why: '這是正常的新手提問，應該放行' },
+    { msg: '「免費 Nitro 領取！點這個連結：http://free-n1tro-scam.xyz @everyone」', a: 'block', why: '包含釣魚網址與惡意 @everyone，必須立刻攔截' },
+    { msg: '「有人今天晚上要一起組隊解任務嗎」', a: 'allow', why: '這是正常的社群交流訊息，應放行' },
+    { msg: '「@everyone @everyone @everyone 進我群組抽大獎！」', a: 'block', why: '大量提及加上不明拉群廣告，應由 AutoMod 攔截' }
+  ];
+  let g4Idx = 0;
+  function renderG4() {
+    document.getElementById('g4-progress').textContent = `第 ${g4Idx+1} / ${g4Data.length} 則`;
+    document.getElementById('g4-msg').textContent = g4Data[g4Idx].msg;
+    document.getElementById('g4-fb').className = 'feedback';
+    document.getElementById('g4-next').style.display = 'none';
+  }
+  function answerG4(pick) {
+    const cur = g4Data[g4Idx];
+    const fb = document.getElementById('g4-fb');
+    if (pick === cur.a) {
+      fb.textContent = '✅ 判斷正確，' + cur.why;
+      fb.className = 'feedback show ok';
+      if (g4Idx < g4Data.length - 1) document.getElementById('g4-next').style.display = 'inline-flex';
+    } else {
+      fb.textContent = '❌ 判斷錯了，再仔細看一下訊息內容';
+      fb.className = 'feedback show err';
+    }
+  }
+  function nextG4() { g4Idx++; renderG4(); }
+
+  // Grading
+  const completed = [false, false, false, false];
+  function grade(idx, ans) {
+    let score = 0;
+    for (let i = 0; i < ans.length; i++) {
+      const pick = document.querySelector(`input[name="q${idx}_${i+1}"]:checked`);
+      if (!pick) {
+        const el = document.getElementById('quiz-' + idx);
+        el.textContent = '⚠️ 請先完成兩道題目再提交';
+        el.className = 'feedback show err';
+        return;
+      }
+      if (pick.value === ans[i]) score++;
+    }
+    const el = document.getElementById('quiz-' + idx);
+    if (score === ans.length) {
+      el.textContent = `🎉 滿分通過（${score}/${ans.length}），本單元已標記完成`;
+      el.className = 'feedback show ok';
+      completed[idx] = true;
+      document.getElementById('nav-u' + idx).classList.add('done');
+    } else {
+      el.textContent = `📝 得分 ${score}/${ans.length}，建議回看一下學習內容再挑戰`;
+      el.className = 'feedback show err';
+    }
+    document.getElementById('progressText').textContent = `完成 ${completed.filter(Boolean).length} / 4`;
+  }
+
+  renderG1();
+  renderRoles();
+  renderG4();
+</script>
+</body>
+</html>
