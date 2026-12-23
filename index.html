@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Discord 教學網站</title>
+<title>Discord 建站工作坊｜60分鐘互動實戰</title>
 <style>
   :root {
     --bg: #1E1F22;
@@ -120,6 +120,19 @@
     border-radius: 99px;
     font-size: 0.8rem;
     font-weight: 700;
+  }
+
+  /* Global Progress Bar */
+  .global-bar-wrap {
+    width: 100%;
+    height: 4px;
+    background: #1E1F22;
+  }
+  .global-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--success));
+    transition: width 0.35s ease;
   }
 
   /* Main View Containers */
@@ -359,6 +372,34 @@
     margin-bottom: 4px;
   }
 
+  /* Copyable Template Box */
+  .template-box {
+    background: #1E1F22;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 0.86rem;
+    color: #DBDEE1;
+    white-space: pre-line;
+  }
+
+  /* Checklist */
+  .check-list { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #2B2D31;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .check-item input { width: 16px; height: 16px; accent-color: var(--success); cursor: pointer; }
+
   /* Table */
   .ref-table {
     width: 100%;
@@ -581,7 +622,7 @@
 <div class="app">
   <!-- Topbar -->
   <header class="topbar">
-    <div class="brand"><span class="brand-dot"></span>Discord 教學網站</div>
+    <div class="brand"><span class="brand-dot"></span>Discord 建站工作坊</div>
     <nav class="nav-pills">
       <button class="nav-pill active" id="nav-home" onclick="goView('home')">首頁</button>
       <button class="nav-pill" id="nav-u0" onclick="goView('u0')">單元一</button>
@@ -594,6 +635,7 @@
       <div class="progress-pill"><span id="progressText">完成 0 / 4</span></div>
     </div>
   </header>
+  <div class="global-bar-wrap"><div class="global-bar" id="globalBar"></div></div>
 
   <!-- HOME VIEW -->
   <section class="view active" id="view-home">
@@ -658,6 +700,17 @@
         </div>
         <button class="btn btn-outline btn-sm" onclick="goView('u3')">進入單元四 →</button>
       </div>
+    </div>
+
+    <div class="card">
+      <h4>60 分鐘課程時程表</h4>
+      <table class="ref-table">
+        <tr><th>時段</th><th>單元主題</th><th>核心產出</th></tr>
+        <tr><td>00–15 分</td><td>架構與社群設置</td><td>建立分類架構、開啟社群模式與規則篩選</td></tr>
+        <tr><td>15–30 分</td><td>身分組與權限管理</td><td>完成身分組階層排序與清理預設危險權限</td></tr>
+        <tr><td>30–45 分</td><td>機器人邀請與設置</td><td>安全導入機器人並完成斜線指令測試</td></tr>
+        <tr><td>45–60 分</td><td>自動化與防炸群安全</td><td>設定驗證等級、AutoMod 規則與雙重驗證</td></tr>
+      </table>
     </div>
 
     <div class="card">
@@ -734,12 +787,12 @@
       </div>
 
       <div class="card">
-        <h4>語音與舞台頻道的差別與命名建議</h4>
+        <h4>常見社群頻道範本參考</h4>
         <table class="ref-table">
-          <tr><th>頻道類型</th><th>適合情境</th><th>操作重點</th></tr>
-          <tr><td>一般語音頻道</td><td>朋友開黑、小組討論、一起讀書</td><td>可自由開麥克風與分享螢幕</td></tr>
-          <tr><td>舞台頻道</td><td>講座、社團說明會、線上發表</td><td>觀眾預設靜音，需舉手並由主持人同意才可發言</td></tr>
-          <tr><td>命名小技巧</td><td>提升側邊欄閱讀效率</td><td>統一前綴符號，例如 <code>#📌-規則</code>、<code>#💬-聊天</code></td></tr>
+          <tr><th>社群類型</th><th>推薦必備頻道</th><th>建議搭配功能</th></tr>
+          <tr><td>學校社團</td><td>公告、幹部討論、活動報名、照片牆</td><td>舞台頻道（線上說明會）</td></tr>
+          <tr><td>遊戲社群</td><td>組隊大廳、攻略論壇、戰績分享、語音房</td><td>新手入門（自選遊戲身分組）</td></tr>
+          <tr><td>讀書會／專題</td><td>進度回報、參考資料、問題論壇、討論室</td><td>論壇標籤篩選（依週次分類）</td></tr>
         </table>
         <div class="tip-box"><strong>常見誤區：</strong>頻道不是開越多越好，初期建議控制在 8～12 個核心頻道，避免討論被分散到冷清的空頻道</div>
       </div>
@@ -766,8 +819,14 @@
         <div class="feedback" id="g1-fb"></div>
         <button class="btn btn-outline btn-sm" id="g1-next" style="margin-top:10px; display:none;" onclick="nextG1()">下一題 →</button>
       </div>
+
       <div class="card" style="margin-top:14px;">
-        <h4>重點回顧與討論筆記</h4>
+        <h4>一分鐘實作檢核</h4>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox"> 已在測試伺服器開啟社群模式</label>
+          <label class="check-item"><input type="checkbox"> 已建立至少 3 個不同用途的頻道分類</label>
+          <label class="check-item"><input type="checkbox"> 已替容易洗版的頻道開啟慢速模式</label>
+        </div>
         <textarea class="note-box" placeholder="如果你的群組要開「新手入門」，你想讓新人進群先選哪 2 個身分組"></textarea>
       </div>
       <div class="step-footer">
@@ -858,12 +917,12 @@
       </div>
 
       <div class="card">
-        <h4>權限異常快速診斷清單</h4>
+        <h4>身分組視覺配色與權限異常診斷</h4>
         <table class="ref-table">
           <tr><th>遇到狀況</th><th>優先檢查位置</th><th>常見解法</th></tr>
           <tr><td>成員說看不到頻道</td><td>頻道權限 → 檢視頻道</td><td>確認該身分組不是被設成 <code>✗</code></td></tr>
           <tr><td>機器人無法改暱稱或發組</td><td>伺服器設定 → 身分組列表</td><td>把機器人身分組往上拖到目標之上</td></tr>
-          <tr><td>無法在公告頻道以外發言</td><td>成員狀態／身分組權限</td><td>檢查「發送訊息」是否關閉，或正處於禁言狀態</td></tr>
+          <tr><td>右側成員名單很亂</td><td>身分組 → 顯示設定</td><td>開啟「與在線成員分開顯示」只套用在核心管理層</td></tr>
         </table>
         <div class="tip-box"><strong>常見誤區：</strong>不要為了圖方便把所有幹部都勾選「管理員」，一旦其中一個人的帳號被盜，對方就能刪除整個伺服器</div>
       </div>
@@ -884,8 +943,14 @@
         <button class="btn btn-success btn-sm" style="margin-top:10px;" onclick="checkRoleOrder()">檢查排序</button>
         <div class="feedback" id="g2-fb"></div>
       </div>
+
       <div class="card" style="margin-top:14px;">
-        <h4>重點回顧與討論筆記</h4>
+        <h4>一分鐘實作檢核</h4>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox"> 已關閉 @everyone 的「提及 @everyone」權限</label>
+          <label class="check-item"><input type="checkbox"> 已把管理機器人移到一般成員上方</label>
+          <label class="check-item"><input type="checkbox"> 已建立至少一個只有管理員看得到的隱藏頻道</label>
+        </div>
         <textarea class="note-box" placeholder="寫下你伺服器最常遇到權限衝突的情境"></textarea>
       </div>
       <div class="step-footer">
@@ -977,6 +1042,16 @@
       </div>
 
       <div class="card">
+        <h4>機器人安全檢查 4 項清單</h4>
+        <ul class="clean-list">
+          <li><strong>確認勾勾驗證標章：</strong>優先選擇名字旁有官方驗證勾勾的機器人</li>
+          <li><strong>核對授權清單：</strong>安裝前看清楚它要了哪些權限，不需要的就取消</li>
+          <li><strong>限制指令頻道：</strong>在「整合」設定裡把管理指令限制在幹部專用區</li>
+          <li><strong>定期斷捨離：</strong>超過三個月沒用過的舊機器人建議直接踢除</li>
+        </ul>
+      </div>
+
+      <div class="card">
         <h4>機器人常用斜線指令速查</h4>
         <table class="ref-table">
           <tr><th>指令範例</th><th>常見用途</th><th>小提醒</th></tr>
@@ -1016,6 +1091,14 @@
           <button class="btn btn-primary btn-sm" onclick="checkCmd()">測試指令</button>
         </div>
         <div class="feedback" id="cmd-fb"></div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <h4>一分鐘實作檢核</h4>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox"> 已確認機器人來源為官方網站或應用程式目錄</label>
+          <label class="check-item"><input type="checkbox"> 已建立隱藏的「#指令測試」頻道</label>
+        </div>
       </div>
       <div class="step-footer">
         <button class="btn btn-outline" onclick="subTab('u2',1)">← 上一步</button>
@@ -1106,6 +1189,16 @@
       </div>
 
       <div class="card">
+        <h4>防詐公告範本（可直接複製貼進 Discord 公告區）</h4>
+        <div class="template-box" id="tplText">⚠️【社群防詐提醒】
+1. 管理員不會主動私訊要求你點擊任何連結或提供驗證碼
+2. 看到「免費贈送 Nitro」或「幫忙投票」等不明網址，請勿點擊
+3. 若發現可疑帳號洗版或私訊騷擾，請立刻截圖並通知管理員</div>
+        <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="copyTemplate()">📋 複製這段提醒文字</button>
+        <div class="feedback" id="copy-fb"></div>
+      </div>
+
+      <div class="card">
         <h4>遇到大量假帳號湧入時的應變步驟</h4>
         <div class="step-strip">
           <div class="step-card"><span>第 1 步</span>到「伺服器設定 → 安全性操作」一鍵暫停邀請與私訊</div>
@@ -1137,7 +1230,12 @@
         <button class="btn btn-outline btn-sm" id="g4-next" style="margin-top:10px; display:none;" onclick="nextG4()">下一則 →</button>
       </div>
       <div class="card" style="margin-top:14px;">
-        <h4>總結筆記</h4>
+        <h4>總結筆記與最後檢核</h4>
+        <div class="check-list">
+          <label class="check-item"><input type="checkbox"> 驗證等級已設定在「低」或「中」以上</label>
+          <label class="check-item"><input type="checkbox"> 已啟用內建 AutoMod 攔截大量提及與可疑連結</label>
+          <label class="check-item"><input type="checkbox"> 所有管理員帳號皆已開啟雙重驗證</label>
+        </div>
         <textarea class="note-box" placeholder="今天 60 分鐘結束後，你最想先幫伺服器加上哪一層保護"></textarea>
       </div>
       <div class="step-footer">
@@ -1214,6 +1312,20 @@
     if (s2) list.push('新手問答領組');
     if (s3) list.push('AutoMod 防護');
     document.getElementById('simResult').textContent = count ? `目前解鎖：${list.join('、')}` : '尚未開啟任何進階功能';
+  }
+
+  function copyTemplate() {
+    const txt = document.getElementById('tplText').innerText;
+    const fb = document.getElementById('copy-fb');
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(txt).then(() => {
+        fb.textContent = '✅ 已複製到剪貼簿，可以直接貼到 Discord 公告頻道';
+        fb.className = 'feedback show ok';
+      });
+    } else {
+      fb.textContent = '請手動選取上方文字並按 Ctrl+C 複製';
+      fb.className = 'feedback show err';
+    }
   }
 
   // Game 1
@@ -1367,7 +1479,9 @@
       el.textContent = `📝 得分 ${score}/${ans.length}，建議回看一下學習內容再挑戰`;
       el.className = 'feedback show err';
     }
-    document.getElementById('progressText').textContent = `完成 ${completed.filter(Boolean).length} / 4`;
+    const doneCount = completed.filter(Boolean).length;
+    document.getElementById('progressText').textContent = `完成 ${doneCount} / 4`;
+    document.getElementById('globalBar').style.width = `${(doneCount / 4) * 100}%`;
   }
 
   renderG1();
