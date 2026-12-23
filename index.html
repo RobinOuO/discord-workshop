@@ -143,7 +143,7 @@
   /* Hero */
   .hero {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1.15fr 0.85fr;
     gap: 24px;
     align-items: center;
     padding-bottom: 24px;
@@ -184,6 +184,7 @@
   .btn-outline:hover { background: var(--surface-hover); }
   .btn-sm { padding: 5px 10px; font-size: 0.82rem; border-radius: 6px; }
 
+  /* Health Check Card */
   .preview-card {
     background: var(--surface-alt);
     border: 1px solid var(--border);
@@ -193,52 +194,65 @@
   .preview-header {
     display: flex;
     justify-content: space-between;
-    font-size: 0.84rem;
+    align-items: center;
+    font-size: 0.88rem;
     font-weight: 700;
     color: #fff;
     margin-bottom: 10px;
     padding-bottom: 6px;
     border-bottom: 1px solid var(--border);
   }
-  .toggle-row {
+  .health-check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .health-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.86rem;
+    color: var(--text);
+    padding: 7px 10px;
+    background: #2B2D31;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.18s;
+  }
+  .health-item:hover { border-color: var(--primary); }
+  .health-item input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--success);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .health-bar-bg {
+    height: 6px;
+    background: #1E1F22;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 12px 0 8px;
+  }
+  .health-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--danger);
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+  .preview-result {
+    background: #1E1F22;
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 0.83rem;
+    color: var(--muted);
+    border-left: 3px solid var(--primary);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 7px 0;
-    font-size: 0.88rem;
-    border-bottom: 1px dashed var(--border);
-  }
-  .toggle-row:last-of-type { border-bottom: none; }
-
-  .switch {
-    position: relative;
-    width: 40px; height: 22px;
-    background: #4E5058;
-    border-radius: 99px;
-    cursor: pointer;
-    transition: background 0.2s;
-    flex-shrink: 0;
-  }
-  .switch.on { background: var(--success); }
-  .switch::after {
-    content: "";
-    position: absolute;
-    top: 3px; left: 3px;
-    width: 16px; height: 16px;
-    border-radius: 50%;
-    background: #fff;
-    transition: transform 0.2s;
-  }
-  .switch.on::after { transform: translateX(18px); }
-
-  .preview-result {
-    margin-top: 10px;
-    background: #1E1F22;
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 0.82rem;
-    color: var(--muted);
-    border-left: 3px solid var(--primary);
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   /* Home Case Cards */
@@ -648,22 +662,20 @@
       </div>
       <div class="preview-card">
         <div class="preview-header">
-          <span>⚡ 社群開關即時模擬</span>
-          <span id="simScore" style="color:var(--warn);">解鎖 1/3</span>
+          <span>🩺 伺服器健康度自我檢測</span>
+          <span id="healthScore" style="color:var(--danger);">0% (0/4)</span>
         </div>
-        <div class="toggle-row">
-          <span>啟用社群模式</span>
-          <div class="switch on" id="sw1" onclick="toggleSim('sw1')"></div>
+        <div class="health-check-list">
+          <label class="health-item"><input type="checkbox" id="hc1" onchange="updateHealth()"> 頻道有依用途分類並開啟社群模式</label>
+          <label class="health-item"><input type="checkbox" id="hc2" onchange="updateHealth()"> 已關閉 @everyone 危險權限與排好階層</label>
+          <label class="health-item"><input type="checkbox" id="hc3" onchange="updateHealth()"> 機器人僅保留必要權限且有測試頻道</label>
+          <label class="health-item"><input type="checkbox" id="hc4" onchange="updateHealth()"> 已開啟 AutoMod 與管理員雙重驗證</label>
         </div>
-        <div class="toggle-row">
-          <span>新手入門引導</span>
-          <div class="switch" id="sw2" onclick="toggleSim('sw2')"></div>
+        <div class="health-bar-bg"><div class="health-bar-fill" id="healthBar"></div></div>
+        <div class="preview-result" id="healthResult">
+          <span>建議從 <strong>單元一：架構與社群設置</strong> 開始打好基礎</span>
+          <button class="btn btn-primary btn-sm" id="healthJump" onclick="goView('u0')">前往單元一</button>
         </div>
-        <div class="toggle-row">
-          <span>內建 AutoMod 防洗版</span>
-          <div class="switch" id="sw3" onclick="toggleSim('sw3')"></div>
-        </div>
-        <div class="preview-result" id="simResult">目前解鎖：公告與論壇頻道，點選開關試試看</div>
       </div>
     </div>
 
@@ -1300,18 +1312,44 @@
     }
   }
 
-  function toggleSim(id) {
-    document.getElementById(id).classList.toggle('on');
-    const s1 = document.getElementById('sw1').classList.contains('on');
-    const s2 = document.getElementById('sw2').classList.contains('on');
-    const s3 = document.getElementById('sw3').classList.contains('on');
-    const count = (s1?1:0)+(s2?1:0)+(s3?1:0);
-    document.getElementById('simScore').textContent = `解鎖 ${count}/3`;
-    const list = [];
-    if (s1) list.push('公告與論壇');
-    if (s2) list.push('新手問答領組');
-    if (s3) list.push('AutoMod 防護');
-    document.getElementById('simResult').textContent = count ? `目前解鎖：${list.join('、')}` : '尚未開啟任何進階功能';
+  // Server Health Self-Check
+  function updateHealth() {
+    const checks = [
+      { id: 'hc1', unit: 'u0', name: '單元一：架構與社群設置' },
+      { id: 'hc2', unit: 'u1', name: '單元二：身分組與權限管理' },
+      { id: 'hc3', unit: 'u2', name: '單元三：機器人邀請與設置' },
+      { id: 'hc4', unit: 'u3', name: '單元四：自動化與防炸群安全' }
+    ];
+    let done = 0;
+    let firstMissing = null;
+    checks.forEach(c => {
+      if (document.getElementById(c.id).checked) {
+        done++;
+      } else if (!firstMissing) {
+        firstMissing = c;
+      }
+    });
+
+    const pct = done * 25;
+    const scoreEl = document.getElementById('healthScore');
+    const barEl = document.getElementById('healthBar');
+    const resEl = document.getElementById('healthResult');
+
+    scoreEl.textContent = `${pct}% (${done}/4)`;
+    barEl.style.width = `${pct}%`;
+
+    if (pct === 100) {
+      scoreEl.style.color = 'var(--success)';
+      barEl.style.background = 'var(--success)';
+      resEl.style.borderLeftColor = 'var(--success)';
+      resEl.innerHTML = '<span>🎉 狀態極佳，你的伺服器已具備完善基礎與防護</span>';
+    } else {
+      const color = pct >= 50 ? 'var(--warn)' : 'var(--danger)';
+      scoreEl.style.color = color;
+      barEl.style.background = color;
+      resEl.style.borderLeftColor = 'var(--primary)';
+      resEl.innerHTML = `<span>建議優先補強 <strong>${firstMissing.name}</strong></span><button class="btn btn-primary btn-sm" onclick="goView('${firstMissing.unit}')">前往學習</button>`;
+    }
   }
 
   function copyTemplate() {
