@@ -6,23 +6,23 @@
 <title>Discord 教學網站</title>
 <style>
   :root {
-    --bg: #1E1F22;
-    --surface: #2B2D31;
-    --surface-alt: #313338;
-    --surface-hover: #383A40;
-    --primary: #5865F2;
-    --primary-hover: #4752C4;
-    --primary-soft: rgba(88, 101, 242, 0.18);
-    --success: #23A559;
+    --bg: #EEF2F8;
+    --surface: #FFFFFF;
+    --surface-alt: #F8FAFD;
+    --surface-hover: #E1E8F2;
+    --primary: #4353C9;
+    --primary-hover: #3545B2;
+    --primary-soft: rgba(67, 83, 201, 0.18);
+    --success: #167447;
     --success-soft: rgba(35, 165, 89, 0.16);
-    --danger: #DA373C;
+    --danger: #B4232D;
     --danger-soft: rgba(218, 55, 60, 0.16);
-    --warn: #F0B232;
+    --warn: #A76600;
     --warn-soft: rgba(240, 178, 50, 0.15);
-    --text: #F2F3F5;
-    --muted: #B5BAC1;
-    --border: #3F4147;
-    --base-font: 16px;
+    --text: #1D2738;
+    --muted: #526174;
+    --border: #C6D0DE;
+    --base-font: 18px;
   }
 
   * {
@@ -61,7 +61,7 @@
     flex-wrap: wrap;
     gap: 10px;
     padding: 12px 24px;
-    background: #232428;
+    background: #E8EDF5;
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
@@ -99,7 +99,7 @@
   }
   .nav-pill:hover { background: var(--surface-hover); color: #fff; }
   .nav-pill.active { background: var(--primary); color: #fff; }
-  .nav-pill.done:not(.active) { border-color: var(--success); color: #8EE5B0; }
+  .nav-pill.done:not(.active) { border-color: var(--success); color: #12613B; }
 
   .topbar-right { display: flex; align-items: center; gap: 8px; }
   .font-toggle {
@@ -114,8 +114,8 @@
   }
   .progress-pill {
     background: var(--primary-soft);
-    border: 1px solid rgba(88, 101, 242, 0.45);
-    color: #C9CDFB;
+    border: 1px solid rgba(67, 83, 201, 0.45);
+    color: #3445A8;
     padding: 4px 11px;
     border-radius: 99px;
     font-size: 0.8rem;
@@ -126,7 +126,7 @@
   .global-bar-wrap {
     width: 100%;
     height: 4px;
-    background: #1E1F22;
+    background: #EEF2F8;
   }
   .global-bar {
     height: 100%;
@@ -154,9 +154,9 @@
     display: inline-block;
     font-size: 0.78rem;
     font-weight: 700;
-    color: #C9CDFB;
+    color: #3445A8;
     background: var(--primary-soft);
-    border: 1px solid rgba(88, 101, 242, 0.35);
+    border: 1px solid rgba(67, 83, 201, 0.35);
     padding: 3px 10px;
     border-radius: 6px;
     margin-bottom: 10px;
@@ -180,7 +180,7 @@
   .btn-primary:hover { background: var(--primary-hover); }
   .btn-success { background: var(--success); color: #fff; }
   .btn-success:hover { filter: brightness(0.92); }
-  .btn-outline { background: transparent; color: var(--text); border: 1px solid #4E5058; }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid #AAB7C8; }
   .btn-outline:hover { background: var(--surface-hover); }
   .btn-sm { padding: 5px 10px; font-size: 0.82rem; border-radius: 6px; }
 
@@ -214,7 +214,7 @@
     font-size: 0.86rem;
     color: var(--text);
     padding: 7px 10px;
-    background: #2B2D31;
+    background: #FFFFFF;
     border: 1px solid var(--border);
     border-radius: 8px;
     cursor: pointer;
@@ -230,7 +230,7 @@
   }
   .health-bar-bg {
     height: 6px;
-    background: #1E1F22;
+    background: #EEF2F8;
     border-radius: 99px;
     overflow: hidden;
     margin: 12px 0 8px;
@@ -242,7 +242,7 @@
     transition: width 0.25s ease, background 0.25s ease;
   }
   .preview-result {
-    background: #1E1F22;
+    background: #EEF2F8;
     border-radius: 8px;
     padding: 9px 11px;
     font-size: 0.83rem;
@@ -291,7 +291,7 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 6px;
-    background: #1E1F22;
+    background: #EEF2F8;
     padding: 5px;
     border-radius: 10px;
     border: 1px solid var(--border);
@@ -308,7 +308,7 @@
     cursor: pointer;
     transition: all 0.18s;
   }
-  .sub-tab:hover { color: #fff; background: #2B2D31; }
+  .sub-tab:hover { color: #fff; background: #FFFFFF; }
   .sub-tab.active { background: var(--primary); color: #fff; }
 
   .sub-panel { display: none; animation: fadeIn 0.2s ease; }
@@ -326,13 +326,13 @@
   .card p { font-size: 0.92rem; color: var(--muted); }
 
   .scenario-box {
-    background: linear-gradient(135deg, #232428 0%, #2B2D31 100%);
+    background: linear-gradient(135deg, #E8EDF5 0%, #FFFFFF 100%);
     border-left: 4px solid var(--primary);
     border-radius: 10px;
     padding: 18px 20px;
     margin-bottom: 16px;
   }
-  .scenario-box h4 { color: #C9CDFB; font-size: 0.92rem; margin-bottom: 6px; }
+  .scenario-box h4 { color: #3445A8; font-size: 0.92rem; margin-bottom: 6px; }
   .scenario-box .big { font-size: 1.15rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
 
   .info-grid {
@@ -342,7 +342,7 @@
     margin: 12px 0;
   }
   .info-tile {
-    background: #2B2D31;
+    background: #FFFFFF;
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 12px 14px;
@@ -358,7 +358,7 @@
     border-radius: 6px;
     padding: 10px 14px;
     font-size: 0.88rem;
-    color: #F7D88B;
+    color: #714B00;
   }
 
   .step-strip {
@@ -368,7 +368,7 @@
     margin-top: 12px;
   }
   .step-card {
-    background: #1E1F22;
+    background: #EEF2F8;
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 10px 12px;
@@ -379,7 +379,7 @@
     display: inline-block;
     font-size: 0.72rem;
     font-weight: 800;
-    color: #C9CDFB;
+    color: #3445A8;
     background: var(--primary-soft);
     padding: 1px 6px;
     border-radius: 4px;
@@ -388,13 +388,13 @@
 
   /* Copyable Template Box */
   .template-box {
-    background: #1E1F22;
+    background: #EEF2F8;
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 12px 14px;
     margin-top: 10px;
     font-size: 0.86rem;
-    color: #DBDEE1;
+    color: #334155;
     white-space: pre-line;
   }
 
@@ -404,7 +404,7 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    background: #2B2D31;
+    background: #FFFFFF;
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 8px 12px;
@@ -426,12 +426,12 @@
     padding: 8px 10px;
     border-bottom: 1px solid var(--border);
   }
-  .ref-table th { color: #fff; background: #232428; font-weight: 700; }
+  .ref-table th { color: #fff; background: #E8EDF5; font-weight: 700; }
   .ref-table td { color: var(--muted); }
 
   /* Visual Mockups */
   .dc-mockup {
-    background: #1E1F22;
+    background: #EEF2F8;
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 14px;
@@ -441,7 +441,7 @@
     margin-top: 12px;
     font-size: 0.86rem;
   }
-  .dc-cat-name { font-size: 0.72rem; font-weight: 800; color: #949BA4; margin-bottom: 5px; }
+  .dc-cat-name { font-size: 0.72rem; font-weight: 800; color: #58677A; margin-bottom: 5px; }
   .dc-ch {
     padding: 5px 8px;
     border-radius: 5px;
@@ -449,15 +449,15 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #2B2D31;
+    background: #FFFFFF;
   }
   .dc-pill { font-size: 0.68rem; padding: 1px 6px; border-radius: 4px; background: var(--primary); color: #fff; }
   .dc-pill.lock { background: var(--danger); }
-  .dc-pill.slow { background: var(--warn); color: #1E1F22; font-weight: 700; }
+  .dc-pill.slow { background: var(--warn); color: #EEF2F8; font-weight: 700; }
 
   /* Interactive Lab */
   .lab-box {
-    background: #232428;
+    background: #E8EDF5;
     border: 1px dashed var(--primary);
     border-radius: 12px;
     padding: 16px;
@@ -469,13 +469,13 @@
     flex-wrap: wrap;
     gap: 8px;
     font-size: 0.84rem;
-    color: #C9CDFB;
+    color: #3445A8;
     margin-bottom: 10px;
     padding-bottom: 8px;
     border-bottom: 1px solid var(--border);
   }
   .game-card {
-    background: #2B2D31;
+    background: #FFFFFF;
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 12px 14px;
@@ -486,8 +486,8 @@
   }
   .opt-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   .opt-btn {
-    background: #383A40;
-    border: 1px solid #4E5058;
+    background: #E1E8F2;
+    border: 1px solid #AAB7C8;
     color: #fff;
     padding: 8px 13px;
     border-radius: 8px;
@@ -506,7 +506,7 @@
     padding: 9px 14px;
     border-radius: 8px;
     border: 1px solid var(--border);
-    background: #2B2D31;
+    background: #FFFFFF;
     font-size: 0.9rem;
     font-weight: 700;
     color: #fff;
@@ -523,7 +523,7 @@
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 10px 12px;
-    background: #2B2D31;
+    background: #FFFFFF;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -544,7 +544,7 @@
   }
   .flow-step {
     flex: 1 1 150px;
-    background: #2B2D31;
+    background: #FFFFFF;
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 12px;
@@ -559,10 +559,10 @@
   .cmd-input {
     flex: 1 1 200px;
     padding: 8px 12px;
-    border: 1px solid #4E5058;
+    border: 1px solid #AAB7C8;
     border-radius: 8px;
     font-family: monospace;
-    background: #1E1F22;
+    background: #EEF2F8;
     color: #fff;
   }
 
@@ -575,8 +575,8 @@
     font-weight: 600;
   }
   .feedback.show { display: block; }
-  .feedback.ok { background: var(--success-soft); color: #8EE5B0; border: 1px solid var(--success); }
-  .feedback.err { background: var(--danger-soft); color: #F8A5A8; border: 1px solid var(--danger); }
+  .feedback.ok { background: var(--success-soft); color: #12613B; border: 1px solid var(--success); }
+  .feedback.err { background: var(--danger-soft); color: #9E1C26; border: 1px solid var(--danger); }
 
   /* Quiz & Notes */
   .quiz-item { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
@@ -584,7 +584,7 @@
   .quiz-q { font-weight: 700; margin-bottom: 6px; font-size: 0.92rem; color: #fff; }
   .quiz-opt {
     display: block;
-    background: #2B2D31;
+    background: #FFFFFF;
     border: 1px solid var(--border);
     padding: 8px 11px;
     border-radius: 8px;
@@ -601,8 +601,8 @@
     margin-top: 10px;
     padding: 9px 12px;
     border-radius: 8px;
-    border: 1px solid #4E5058;
-    background: #1E1F22;
+    border: 1px solid #AAB7C8;
+    background: #EEF2F8;
     color: #fff;
     font-size: 0.88rem;
     resize: vertical;
@@ -621,7 +621,7 @@
     border-top: 1px solid var(--border);
   }
 
-  code { background: #1E1F22; padding: 1px 5px; border-radius: 4px; color: #C9CDFB; font-size: 0.9em; }
+  code { background: #EEF2F8; padding: 1px 5px; border-radius: 4px; color: #3445A8; font-size: 0.9em; }
 
   @media (max-width: 780px) {
     .hero, .case-grid { grid-template-columns: 1fr; }
@@ -629,6 +629,36 @@
     .view { padding: 16px; }
     .flow-arrow { display: none; }
   }
+
+  /* Readability improvements */
+  .view { max-width: 1440px; margin: 0 auto; }
+  .nav-pill { font-size: 0.92rem; }
+  .tag { font-size: 0.84rem; }
+  .brand, .font-toggle, .progress-pill { font-size: 0.9rem; }
+  .hero h1, .unit-head h2, .case-card h3, .card h4 { color: #182334; }
+  .hero p, .case-card p, .card p, .clean-list { color: #435166; }
+  .preview-header, .info-tile strong, .flow-step strong, .quiz-q { color: #182334; }
+  .role-item { color: #182334; }
+  .opt-btn { color: #182334; }
+  .game-card, .cmd-input, .note-box { color: #182334; }
+  .scenario-box .big, .clean-list strong { color: #182334; }
+  .nav-pill:hover, .sub-tab:hover { color: #182334; }
+  .ref-table th { color: #182334; }
+  .ui-guide { margin-top: 14px; padding: 15px; border: 1px solid #C6D0DE; border-radius: 10px; background: #F8FAFD; }
+  .ui-guide h5 { margin-bottom: 5px; color: #182334; font-size: 1rem; }
+  .ui-guide p { margin-bottom: 10px; color: #435166; }
+  .ui-window { overflow: hidden; border: 1px solid #AAB7C8; border-radius: 8px; background: #FFFFFF; }
+  .ui-window-bar { padding: 8px 12px; color: #FFFFFF; background: #35415A; font-weight: 700; }
+  .ui-window-body { display: grid; grid-template-columns: minmax(130px, .8fr) 1.2fr; gap: 12px; padding: 12px; }
+  .ui-menu { display: grid; gap: 6px; align-content: start; }
+  .ui-menu span, .ui-setting { display: block; padding: 8px 10px; border: 1px solid #D6DEEA; border-radius: 6px; color: #334155; background: #F4F7FB; }
+  .ui-menu .selected, .ui-setting.focus { border-color: #4353C9; color: #26368E; background: #E9ECFF; font-weight: 700; }
+  .ui-setting { margin-top: 7px; }
+  .ui-callout { margin-top: 9px; color: #714B00; font-weight: 700; }
+  .ui-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .ui-steps div { padding: 9px; border-radius: 7px; color: #334155; background: #E8EDF5; }
+  .ui-steps strong { display: block; color: #26368E; }
+  @media (max-width: 600px) { .ui-window-body { grid-template-columns: 1fr; } .ui-steps { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -755,11 +785,11 @@
         <p>最常見的原因不是話題無聊，而是所有公告、問題與閒聊都擠在同一個頻道，新手不知道規則在哪，也不知道第一步該做什麼</p>
       </div>
       <div class="card">
-        <h4>本單元目標</h4>
+        <h4>學完本單元，你可以</h4>
         <ul class="clean-list">
           <li>學會開啟社群模式，解鎖公告、論壇、新手入門與伺服器指南</li>
           <li>能依照使用情境將頻道分門別類，避免資訊互相干擾</li>
-          <li>分辨一般文字、公告、論壇、語音與舞台頻道的適用場景</li>
+          <li>分辨一般文字、公告、論壇、語音與舞台頻道的適用情境</li>
         </ul>
       </div>
       <div class="step-footer">
@@ -898,11 +928,11 @@
         <p>Discord 的身分組不是只看你有沒有打勾權限，還要看你在「身分組列表」裡站得夠不夠高</p>
       </div>
       <div class="card">
-        <h4>本單元目標</h4>
+        <h4>學完本單元，你可以</h4>
         <ul class="clean-list">
           <li>理解「由上而下管理」的階層原則與頻道覆寫規則</li>
           <li>知道如何清理 <code>@everyone</code> 的危險權限</li>
-          <li>學會快速排查「看不到頻道」或「不能發言」的權限問題</li>
+          <li>能依照檢查順序排查「看不到頻道」或「不能發言」的原因</li>
         </ul>
       </div>
       <div class="step-footer">
@@ -921,10 +951,10 @@
           <div class="info-tile"><strong>4️⃣ 分類同步</strong>把權限設在「分類」上，底下的新頻道就會自動繼承，省時又不漏設</div>
         </div>
         <div style="display:flex; flex-direction:column; gap:6px; max-width:460px; margin-top:12px;">
-          <div class="role-item" style="background:rgba(240,178,50,0.12); border-color:var(--warn);"><span><span class="role-dot" style="background:#F0B232;"></span>👑 服主</span><small style="color:var(--muted);">最高權限</small></div>
-          <div class="role-item"><span><span class="role-dot" style="background:#DA373C;"></span>🛡️ 管理員</span><small style="color:var(--muted);">管理頻道與成員</small></div>
-          <div class="role-item"><span><span class="role-dot" style="background:#5865F2;"></span>🤖 管理機器人</span><small style="color:var(--muted);">必須在一般成員之上</small></div>
-          <div class="role-item"><span><span class="role-dot" style="background:#23A559;"></span>👤 一般成員</span><small style="color:var(--muted);">基礎發言權限</small></div>
+          <div class="role-item" style="background:rgba(240,178,50,0.12); border-color:var(--warn);"><span><span class="role-dot" style="background:#A76600;"></span>👑 服主</span><small style="color:var(--muted);">最高權限</small></div>
+          <div class="role-item"><span><span class="role-dot" style="background:#B4232D;"></span>🛡️ 管理員</span><small style="color:var(--muted);">管理頻道與成員</small></div>
+          <div class="role-item"><span><span class="role-dot" style="background:#4353C9;"></span>🤖 管理機器人</span><small style="color:var(--muted);">必須在一般成員之上</small></div>
+          <div class="role-item"><span><span class="role-dot" style="background:#167447;"></span>👤 一般成員</span><small style="color:var(--muted);">基礎發言權限</small></div>
         </div>
       </div>
 
@@ -936,6 +966,14 @@
           <tr><td>機器人無法改暱稱或發組</td><td>伺服器設定 → 身分組列表</td><td>把機器人身分組往上拖到目標之上</td></tr>
           <tr><td>右側成員名單很亂</td><td>身分組 → 顯示設定</td><td>開啟「與在線成員分開顯示」只套用在核心管理層</td></tr>
         </table>
+        <div class="ui-guide">
+          <h5>操作畫面導覽：檢查身分組權限（介面示意）</h5>
+          <p>從伺服器名稱旁的選單進入設定，再開啟「身分組」；選取要調整的身分組後，檢查管理員和頻道權限</p>
+          <div class="ui-window" role="img" aria-label="身分組設定介面示意，標出伺服器設定、身分組和權限檢查位置">
+            <div class="ui-window-bar">伺服器設定　›　身分組　›　一般成員</div>
+            <div class="ui-window-body"><div class="ui-menu"><span>總覽</span><span class="selected">身分組</span><span>整合</span></div><div><div class="ui-setting">身分組名稱：一般成員</div><div class="ui-setting focus">權限：檢查管理員與頻道權限</div><div class="ui-callout">① 選取身分組　② 檢查權限　③ 儲存變更</div></div></div>
+          </div>
+        </div>
         <div class="tip-box"><strong>常見誤區：</strong>不要為了圖方便把所有幹部都勾選「管理員」，一旦其中一個人的帳號被盜，對方就能刪除整個伺服器</div>
       </div>
 
@@ -1022,11 +1060,11 @@
         <p>來路不明或權限過大的機器人可能變成伺服器破口，學會分辨安全來源與審查授權，才能安心享受自動化</p>
       </div>
       <div class="card">
-        <h4>本單元目標</h4>
+        <h4>學完本單元，你可以</h4>
         <ul class="clean-list">
           <li>掌握機器人導入三步驟：官方來源、最小授權、調整階級</li>
           <li>認識常見機器人類型並熟練斜線指令格式</li>
-          <li>學會設立測試頻道，避免正式區被指令洗版</li>
+          <li>能在測試頻道確認指令可用，再開放到正式頻道</li>
         </ul>
       </div>
       <div class="step-footer">
@@ -1044,6 +1082,15 @@
           <div class="flow-step"><strong>2. 最小授權</strong>只勾需要的功能，慎給管理員</div>
           <div class="flow-arrow">→</div>
           <div class="flow-step"><strong>3. 調整階級</strong>把機器人身分組拖到一般成員上方</div>
+        </div>
+                <div class="ui-guide">
+          <h5>操作畫面導覽：邀請與檢查機器人（介面示意）</h5>
+          <p>從機器人官方網站或 Discord 應用程式目錄開始；邀請時先核對伺服器，再逐項確認授權內容</p>
+          <div class="ui-window" role="img" aria-label="機器人邀請介面示意，標出選擇伺服器、核對權限與完成授權">
+            <div class="ui-window-bar">新增機器人至伺服器</div>
+            <div class="ui-window-body"><div class="ui-menu"><span class="selected">選擇伺服器</span><span>檢視權限</span><span>完成授權</span></div><div><div class="ui-setting">伺服器：選擇要管理的伺服器</div><div class="ui-setting focus">授權項目：只保留功能需要的權限</div><div class="ui-callout">① 確認來源　② 檢查授權　③ 回伺服器測試</div></div></div>
+          </div>
+          <div class="ui-steps"><div><strong>邀請前</strong>確認官方來源與驗證標章</div><div><strong>授權時</strong>取消不需要的高風險權限</div><div><strong>加入後</strong>用 /help 查看指令，先在測試頻道操作</div></div>
         </div>
         <div class="info-grid">
           <div class="info-tile"><strong>👋 歡迎詞與領身分組</strong>常見如 <strong>Carl-bot</strong>、<strong>Sapphire</strong>，可用按鈕自助領組</div>
@@ -1169,11 +1216,11 @@
         <p>靠人工半夜刪訊息太累了，善用 Discord 官方內建的三層防線，就能在假帳號出現的第一時間自動擋下來</p>
       </div>
       <div class="card">
-        <h4>本單元目標</h4>
+        <h4>學完本單元，你可以</h4>
         <ul class="clean-list">
           <li>懂得設定合適的驗證等級與 AutoMod 攔截規則</li>
           <li>了解異常湧入時的緊急應變步驟與管理員雙重驗證重要性</li>
-          <li>學會建立管理員專用的安全警報與異動紀錄頻道</li>
+          <li>能建立管理員專用的安全警報與異動紀錄頻道</li>
         </ul>
       </div>
       <div class="step-footer">
@@ -1292,7 +1339,7 @@
   let largeFont = false;
   function toggleFont() {
     largeFont = !largeFont;
-    document.documentElement.style.setProperty('--base-font', largeFont ? '18px' : '16px');
+    document.documentElement.style.setProperty('--base-font', largeFont ? '20px' : '18px');
     document.getElementById('fontBtn').textContent = largeFont ? 'A- / A' : 'A / A+';
   }
 
@@ -1396,10 +1443,10 @@
 
   // Game 2
   let roles = [
-    { id: 'member', label: '👤 一般成員', color: '#23A559' },
-    { id: 'mod', label: '🔧 版主', color: '#F0B232' },
-    { id: 'admin', label: '🛡️ 管理員', color: '#DA373C' },
-    { id: 'bot', label: '🤖 機器人', color: '#5865F2' }
+    { id: 'member', label: '👤 一般成員', color: '#167447' },
+    { id: 'mod', label: '🔧 版主', color: '#A76600' },
+    { id: 'admin', label: '🛡️ 管理員', color: '#B4232D' },
+    { id: 'bot', label: '🤖 機器人', color: '#4353C9' }
   ];
   function renderRoles() {
     const wrap = document.getElementById('roleGameList');
