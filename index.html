@@ -22,7 +22,7 @@
     --text: #1D2738;
     --muted: #526174;
     --border: #C6D0DE;
-    --base-font: 18px;
+    --base-font: 20px;
   }
 
   * {
@@ -659,6 +659,25 @@
   .ui-steps div { padding: 9px; border-radius: 7px; color: #334155; background: #E8EDF5; }
   .ui-steps strong { display: block; color: #26368E; }
   @media (max-width: 600px) { .ui-window-body { grid-template-columns: 1fr; } .ui-steps { grid-template-columns: 1fr; } }
+
+  /* Larger, easier-to-read text */
+  .view { line-height: 1.75; }
+  .nav-pill { font-size: 1rem; padding: 8px 13px; }
+  .tag { font-size: 0.9rem; padding: 5px 12px; }
+  .font-toggle, .progress-pill { font-size: 0.95rem; }
+  .hero h1 { font-size: 2.1rem; }
+  .hero p, .case-card p, .card p, .clean-list { font-size: 1rem; }
+  .case-meta, .health-item, .preview-result, .sub-tab, .info-tile, .tip-box,
+  .step-card, .template-box, .check-item, .ref-table, .dc-mockup, .lab-status,
+  .opt-btn, .perm-card, .flow-step, .feedback, .quiz-q, .quiz-opt, .note-box {
+    font-size: 0.9rem;
+  }
+  .dc-cat-name { font-size: 0.86rem; }
+  .dc-pill { font-size: 0.82rem; padding: 2px 7px; }
+  .btn { font-size: 1rem; padding: 10px 17px; }
+  .btn-sm { font-size: 0.9rem; padding: 7px 11px; }
+  .unit-head h2 { font-size: 1.55rem; }
+  .scenario-box .big { font-size: 1.25rem; }
 </style>
 </head>
 <body>
@@ -1339,7 +1358,7 @@
   let largeFont = false;
   function toggleFont() {
     largeFont = !largeFont;
-    document.documentElement.style.setProperty('--base-font', largeFont ? '20px' : '18px');
+    document.documentElement.style.setProperty('--base-font', largeFont ? '24px' : '20px');
     document.getElementById('fontBtn').textContent = largeFont ? 'A- / A' : 'A / A+';
   }
 
